@@ -8,6 +8,8 @@
 | `config.js` | Onde você cola a URL e a chave pública do seu projeto Supabase |
 | `logo.webp`, `emblema.webp` | Logo da tela de entrada e emblema do menu |
 | `supabase/001_tabelas.sql` | Cria as tabelas e a segurança (cada usuário só vê os próprios dados) |
+| `assinar.html` | Página pública onde o cliente lê e assina o contrato pelo link |
+| `supabase/003_link_assinatura.sql` | Link de assinatura: funções seguras que mostram e assinam só aquele contrato (já aplicado) |
 | `supabase/002_importar_dados.sql` | Traz os dados que você já tinha: 3 clientes, 2 despesas, 2 contratos e as configurações |
 
 ## Passo a passo
@@ -38,6 +40,14 @@ Dê dois cliques no `index.html`. Deve aparecer a tela de login. Entre com o e-m
 1. Crie um repositório no GitHub (conta `comercialwexfordtechnologies-png`), por exemplo `crm-wexford`, e envie os arquivos desta pasta.
 2. Na Vercel: **Add New → Project** → importe o repositório → **Framework Preset: Other**, sem comando de build → **Deploy**.
 3. Opcional: em **Settings → Domains**, ligue um domínio seu, como `crm.wexfordtechnologies.com.br`.
+
+## Link de assinatura para o cliente
+1. Em **Contratos**, abra um contrato em rascunho e clique em **Gerar link de assinatura** (vale 7 dias).
+2. Clique em **Enviar no WhatsApp** (abre a conversa com o número do cliente e a mensagem pronta) ou **Copiar link**.
+3. O cliente abre no celular, confere o contrato, preenche nome e CPF/CNPJ, assina com o dedo e marca "li e concordo".
+4. No CRM, clique em **Verificar assinatura**: o contrato passa a **Assinado**, com data, hora, IP, aparelho e código de autenticação.
+- O link só abre aquele contrato, não dá acesso ao resto do CRM e deixa de funcionar depois da assinatura.
+- Funciona com o CRM publicado na Vercel (pelo arquivo do computador o link não abre para o cliente).
 
 ## Recuperação de senha
 - Na tela de login, **Esqueci minha senha** envia um link para o seu e-mail. Ao abrir o link, o CRM mostra a tela **Nova senha**.

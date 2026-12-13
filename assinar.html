@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Assinatura de contrato</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070e;--panel:#0b1426;--solid:#0b1426;--ink:#e8f0ff;--mute:#8da2c4;--line:rgba(64,120,220,.22);--side:#050a16;--acc:#1e7bff;--cy:#33d6ff;--acc2:rgba(30,123,255,.16);--ok:#2fe39c;--okbg:rgba(47,227,156,.12);--bad:#ff5b6e;--badbg:rgba(255,91,110,.14);--warn:#ffc35a;--col:#081020;--glow:0 0 0 1px rgba(51,214,255,.35),0 0 22px rgba(30,123,255,.35)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(60% 40% at 50% -10%,rgba(30,123,255,.25),transparent 70%),var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+h2,h3,h4{font-family:"Exo 2",Inter,sans-serif;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:22px 14px 60px}
+.topo{display:flex;align-items:center;gap:12px;margin-bottom:16px}.topo img{width:46px;height:46px;border-radius:12px}
+.topo b{font:700 18px "Exo 2",sans-serif}.topo small{display:block;color:var(--mute)}
+.btn{border:1px solid var(--line);background:var(--solid);color:var(--ink);padding:11px 16px;border-radius:10px;font:600 15px Inter,sans-serif;min-height:44px;cursor:pointer}
+.btn.pri{background:linear-gradient(180deg,#3a8dff,#1660e6);border-color:#4a9bff;color:#fff;width:100%;margin-top:12px;font-size:16px}
+.btn:disabled{opacity:.6}
+label.f{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+label.f input{font-size:16px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--solid);color:var(--ink);min-height:44px}
+.f2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:12px 0}
+.pad{border:2px dashed var(--line);border-radius:12px;background:#fff;touch-action:none;width:100%;height:190px;display:block}
+.ace{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}.ace input{width:22px;height:22px;flex:none;margin-top:2px}
+.aviso{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+.aviso h2{font-size:22px;margin-bottom:8px}.ok h2{color:var(--ok)}
+#msg{color:var(--bad);margin:10px 0 0;min-height:1em}
+
+.ct{background:linear-gradient(180deg,#0d1a33,#08111f);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:14px}
+.ct-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
+.ct-top h3{font-size:22px;background:linear-gradient(180deg,#fff,#9fb7dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ct-k{font-size:11.5px;font-weight:700;color:var(--cy);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.ct-meta{display:grid;gap:2px;font-size:13px;text-align:right}.ct-meta span,.ct-box span{color:var(--mute);margin-right:6px}
+.ct section{border-top:1px solid var(--line);padding:14px 0 4px}.ct section:first-of-type{border-top:0}
+.ct h4{font:700 13.5px "Exo 2",sans-serif;color:var(--cy);text-transform:uppercase;letter-spacing:.03em;margin:0 0 10px}
+.ct-2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ct-box,.ct-val,.ct-cond{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:12px}
+.ct-box b{display:block;font-size:15px;margin-bottom:4px}
+.ct-val{text-align:center}.ct-val b{display:block;font:700 26px "Exo 2",sans-serif;color:var(--cy);margin:4px 0}.ct-val i{font-size:13px;font-style:normal;color:var(--mute)}.ct-val small{color:var(--mute)}
+.ct-cond{margin-top:10px;background:rgba(47,227,156,.07);border-color:rgba(47,227,156,.3)}.ct-cond .ct-k{color:var(--ok)}
+.ct-line{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--mute)}.ct-line b{color:var(--ink)}
+.ct-chips{display:flex;flex-wrap:wrap;gap:6px}.ct-chips span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:rgba(47,227,156,.1);color:var(--ok);border:1px solid rgba(47,227,156,.3)}.ct-chips span.p{background:var(--acc2);color:#8fc0ff;border-color:var(--line)}
+.ct ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ct li{padding-left:22px;position:relative;line-height:1.55}.ck{position:absolute;left:0;color:var(--ok);font-weight:700}
+.ct p{margin:0 0 8px}.ct-foot{font-size:12px;color:var(--mute);text-align:center;margin-top:12px!important}
+.ct-sig{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.ct-sig img{background:#fff;border-radius:8px;width:260px;max-width:100%;border:1px solid var(--line)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topo"><img src="emblema.webp" alt=""><div><b id="tNome">Wexford Technologies</b><small>Assinatura digital de contrato</small></div></div>
+<div id="carregando" class="aviso"><p>Carregando o contrato…</p></div>
+<div id="erro" class="aviso" hidden><h2 id="erroT">Link indisponível</h2><p id="erroD"></p></div>
+<div id="feito" class="aviso ok" hidden><h2>Contrato assinado!</h2><p id="feitoD"></p><p style="color:var(--mute);font-size:14px">Você pode fechar esta página. Guarde o código de autenticação acima.</p></div>
+<div id="area" hidden>
+ <div id="doc"></div>
+ <div class="ct" style="margin-top:12px"><section><h4>6. Aceite &amp; assinatura digital do contratante</h4>
+  <p>Preencha os seus dados e assine no quadro com o dedo (celular) ou o mouse (computador).</p>
+  <div class="f2"><label class="f">Nome completo do responsável<input id="sNome" autocomplete="name"></label><label class="f">CPF ou CNPJ<input id="sDoc" inputmode="numeric"></label></div>
+  <canvas class="pad" id="pad" aria-label="Quadro de assinatura"></canvas>
+  <button class="btn" id="pLimpar" style="margin-top:8px">Limpar assinatura</button>
+  <label class="ace"><input type="checkbox" id="sAce"><span>Declaro que li, compreendi e concordo com as cláusulas, valores e condições deste contrato.</span></label>
+  <button class="btn pri" id="sBtn">Assinar digitalmente</button>
+  <p id="msg"></p>
+  <p style="font-size:12px;color:var(--mute);margin:6px 0 0">Ao assinar, ficam registrados a data, a hora, o endereço IP e o aparelho usado, junto com um código de autenticação.</p>
+ </section></div>
+</div>
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=q=>document.querySelector(q);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>(Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=v=>Number(String(v??"").replace(/[^\d,.-]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."))||0;
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pd=s=>{if(!s)return null;const[a,b,c]=String(s).slice(0,10).split("-").map(Number);return new Date(a,b-1,c)};
+const br=s=>{const d=pd(s);return d?pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear():"—"};
+const parcTxt=v=>v.parcelas>1?"em "+v.parcelas+"x de "+brl(v.vParcela)+(v.forma&&v.forma!=="À vista"?" via "+v.forma.replace(" parcelado",""):"")+(v.parc1?", 1º vencimento em "+br(v.parc1):""):"À vista";
+let WEX={};const wex=()=>({nome:"Wexford Technologies",...WEX});
+function ctrHTML(k){const w=k.wex||wex(),c=k.cli,v=k.val,ok='<span class="ck">✓</span>';
+ const L2=(t,x)=>x?'<div><span>'+t+'</span>'+esc(x)+"</div>":"";
+ const sla=[k.inc.dom?["Domínio personalizado (.com.br ou .com) incluso","registro e gestão do domínio inclusos no plano durante a vigência do contrato, sem cobrança adicional."]:null,k.inc.hosp?["Hospedagem cloud com certificado SSL (HTTPS) inclusa","infraestrutura de hospedagem e certificado de segurança inclusos no plano, sem taxa separada."]:null,["Suporte técnico e manutenção de rotina","atualizações de telefone, endereço, horário de funcionamento, fotos e pequenos textos sem custo extra."],["Compatibilidade com celular e indexação no Google","estrutura pensada para carregar bem em smartphones e para ser encontrada nas buscas locais e no Google Maps."],["Ajustes no visual","até 3 rodadas de ajustes inclusas na implantação; pedidos além disso são orçados à parte."]].filter(Boolean);
+ const vig=[["Vigência e continuidade","o contrato entra em vigor na data do aceite eletrônico, por prazo indeterminado, renovado mensalmente com o pagamento da mensalidade."],["Rescisão sem multa abusiva (Código Civil, arts. 593 a 609)","a CONTRATANTE pode cancelar a qualquer momento com aviso prévio de 30 (trinta) dias. Valores de etapas já executadas não são devolvidos."],["Privacidade e LGPD (Lei nº 13.709/2018)","os dados pessoais deste instrumento e do website são tratados apenas para executar o contrato e cumprir obrigações legais, com sigilo e integridade."],["Assinatura eletrônica (MP nº 2.200-2/2001 e Lei nº 14.063/2020)","as partes reconhecem a validade do aceite e da assinatura eletrônica deste documento, registrados com data, hora e código de autenticação."]];
+ return '<div class="ct"><div class="ct-top"><div><div class="ct-k">Termo de ativação &amp; contrato de prestação de serviços digitais</div><h3>'+esc(w.nome)+'</h3></div><div class="ct-meta"><div><span>Contrato nº</span>'+esc(k.numero)+'</div><div><span>Emissão</span>'+esc(br(k.criado))+'</div><div><span>Autenticação</span>'+esc(k.hash||"gerada na assinatura")+'</div></div></div>'+
+ '<section><h4>1. Partes integrantes &amp; qualificação</h4><div class="ct-2"><div class="ct-box"><div class="ct-k">Contratada</div><b>'+esc(w.nome)+"</b>"+L2("CNPJ",w.cnpj||"preencha em Dados da Wexford")+L2("E-mail",w.email)+L2("WhatsApp",w.whats)+L2("Localidade",w.cidade)+'</div><div class="ct-box"><div class="ct-k">Contratante</div><b>'+esc(c.empresa||c.nome)+"</b>"+L2("Responsável",c.nome)+L2("CPF/CNPJ",c.doc)+L2("Segmento",c.nicho)+L2("WhatsApp",c.whats)+L2("E-mail",c.email)+L2("Localidade",c.cidade)+"</div></div></section>"+
+ '<section><h4>2. Objeto da prestação de serviços</h4><p>'+esc(k.objeto)+'</p><div class="ct-chips">'+(k.inc.dom?"<span>Domínio personalizado · incluso</span>":"")+(k.inc.hosp?"<span>Hospedagem + SSL · inclusa</span>":"")+(k.projetos||[]).map(p=>'<span class="p">'+esc(p)+"</span>").join("")+"</div></section>"+
+ '<section><h4>3. Condições comerciais &amp; valores</h4><div class="ct-2"><div class="ct-val"><div class="ct-k">Implantação / setup</div><b>'+brl(v.valor)+"</b><small>"+esc(v.parcelas>1?parcTxt(v):"Taxa única de implantação e ativação")+"</small></div>"+(v.mensal?'<div class="ct-val"><div class="ct-k">Hospedagem, suporte &amp; manutenção</div><b>'+brl(v.mensal)+'<i>/mês</i></b><small>Vencimento todo dia '+esc(v.venceDia)+"</small></div>":"")+"</div>"+(k.cond?'<div class="ct-cond"><div class="ct-k">Condição especial acordada na negociação</div>'+esc(k.cond)+"</div>":"")+'<div class="ct-line"><span>Forma de pagamento: <b>'+esc(v.forma)+'</b></span><span>Parcelamento: <b>'+esc(parcTxt(v))+"</b></span>"+(v.mensal?"<span>Vencimento mensal: <b>dia "+esc(v.venceDia)+"</b></span>":"")+"</div></section>"+
+ '<section><h4>4. Nível de serviço, hospedagem, domínio &amp; suporte</h4><ul>'+sla.map(x=>"<li>"+ok+"<b>"+x[0]+":</b> "+x[1]+"</li>").join("")+"</ul></section>"+
+ '<section><h4>5. Vigência, rescisão &amp; proteção de dados</h4><ul>'+vig.map(x=>"<li>"+ok+"<b>"+x[0]+":</b> "+x[1]+"</li>").join("")+"</ul></section>"+
+ (k.status==="assinado"?'<section><h4>6. Aceite &amp; assinatura digital do contratante</h4><div class="ct-sig"><img alt="Assinatura" src="'+(String(k.assinatura||"").startsWith("data:image/png")?k.assinatura:"")+'"><div><b>'+esc(k.signNome)+"</b>"+(k.signDoc?"<div>CPF/CNPJ "+esc(k.signDoc)+"</div>":"")+"<div>Assinado eletronicamente em "+esc(k.assinadoEm)+(k.assinadoRemoto?" (pelo link de assinatura)":"")+"</div>"+(k.assinaturaIp?"<div>IP: "+esc(k.assinaturaIp)+"</div>":"")+(k.assinaturaAparelho?'<div style="font-size:12px;opacity:.75">Aparelho: '+esc(k.assinaturaAparelho)+"</div>":"")+"<div>Código de autenticação: "+esc(k.hash)+"</div></div></div></section>":"")+
+ '<p class="ct-foot">Termo emitido com base no Código Civil Brasileiro (arts. 593 a 609), no Marco Civil da Internet (Lei 12.965/2014) e na Lei 14.063/2020.</p></div>'}
+const linkOk=k=>!!(k.link&&k.link.token&&new Date(k.link.expira)>new Date());
+const linkUrl=k=>location.origin+location.pathname.replace(/[^/]*$/,"")+"assinar.html?t="+k.link.token;
+function linkBox(k){if(!location.protocol.startsWith("http"))return'<div class="ct-cond" style="margin:12px 0;background:var(--acc2);border-color:var(--line)"><div class="ct-k">Link de assinatura</div>Disponível com o CRM publicado na Vercel. Abrindo pelo arquivo do computador, o link não funciona para o cliente.</div>';
+ if(!linkOk(k))return'<div class="ct-cond" style="margin:12px 0;background:var(--acc2);border-color:var(--line)"><div class="ct-k">Assinatura à distância</div><p style="margin:4px 0 10px">Gere um link para o cliente ler e assinar pelo celular. O link vale 7 dias e só abre este contrato.</p><button class="btn pri" id="lkGerar">Gerar link de assinatura</button><p id="lkMsg" style="margin:8px 0 0;color:var(--bad)"></p></div>';
+ const u=linkUrl(k),exp=new Date(k.link.expira);return'<div class="ct-cond" style="margin:12px 0"><div class="ct-k">Aguardando assinatura do cliente</div><p style="margin:4px 0 8px">Link válido até '+esc(br(ymd(exp)))+'. Depois que o cliente assinar, clique em Verificar.</p><input readonly id="lkUrl" value="'+esc(u)+'" style="width:100%;font-size:13px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--solid);color:var(--ink)"><div class="dact" style="justify-content:flex-start"><a class="btn wa" id="lkWa" target="_blank" rel="noopener" href="'+esc(waMsg(k,u))+'">Enviar no WhatsApp</a><button class="btn" id="lkCopiar">Copiar link</button><button class="btn" id="lkVerificar">Verificar assinatura</button><button class="btn dan" id="lkCancelar">Cancelar link</button></div><p id="lkMsg" style="margin:8px 0 0"></p></div>'}
+function waMsg(k,u){const w=waLink(k.cli&&k.cli.whats)||"https://wa.me/";const nome=(k.cli&&k.cli.nome)||"";return w+"?text="+encodeURIComponent("Olá"+(nome?", "+nome:"")+"! Segue o contrato "+(k.numero||"")+" da "+((S.config.wex&&S.config.wex.nome)||"Wexford Technologies")+" para leitura e assinatura digital: "+u+" (o link vale até "+br(ymd(new Date(k.link.expira)))+").")}
+
+let padDirty=false;
+function setupPad(){const cv=$("#pad");if(!cv)return;const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const x=cv.getContext("2d");x.scale(dpr,dpr);x.lineWidth=2.4;x.lineCap=x.lineJoin="round";x.strokeStyle="#0f1720";padDirty=false;let on=false;
+ const p=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);const[a,b]=p(e);x.beginPath();x.moveTo(a,b)};
+ cv.onpointermove=e=>{if(!on)return;const[a,b]=p(e);x.lineTo(a,b);x.stroke();padDirty=true};
+ cv.onpointerup=cv.onpointercancel=()=>{on=false}}
+function padPng(){const cv=$("#pad"),o=document.createElement("canvas");o.width=600;o.height=200;const x=o.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,600,200);x.drawImage(cv,0,0,600,200);return o.toDataURL("image/png")}
+const token=new URLSearchParams(location.search).get("t")||"";
+const ERR={link_invalido:["Link inválido","Este link de assinatura não existe ou foi cancelado. Peça um novo link a quem enviou o contrato."],link_expirado:["Link expirado","O prazo deste link terminou. Peça um novo link a quem enviou o contrato."],ja_assinado:["Contrato já assinado","Este contrato já foi assinado. Se precisar de uma cópia, fale com quem enviou."],falha:["Não foi possível abrir","Verifique a sua internet e tente de novo em instantes."]};
+function erro(c){const e=ERR[c]||ERR.falha;$("#carregando").hidden=true;$("#area").hidden=true;$("#erroT").textContent=e[0];$("#erroD").textContent=e[1];$("#erro").hidden=false}
+let sb=null,K=null;
+(async()=>{try{const C=window.WX_CONFIG||{};if(!window.supabase||!C.supabaseUrl)throw 0;sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ const{data,error}=await sb.rpc("crm_contrato_publico",{p_token:token});if(error)throw error;if(!data||data.erro)return erro(data&&data.erro);
+ K=data.contrato;WEX=data.wex||{};K.wex=K.wex||WEX;if(WEX.nome)$("#tNome").textContent=WEX.nome;document.title="Contrato "+(K.numero||"")+" · Assinatura";
+ $("#doc").innerHTML=ctrHTML(K);$("#sNome").value=K.signNome||(K.cli&&K.cli.nome)||"";$("#sDoc").value=K.signDoc||(K.cli&&K.cli.doc)||"";
+ $("#carregando").hidden=true;$("#area").hidden=false;setupPad()}catch(e){erro("falha")}})();
+$("#pLimpar").onclick=()=>setupPad();
+window.addEventListener("resize",()=>{if(!padDirty&&$("#pad").offsetWidth)setupPad()});
+$("#sBtn").onclick=async()=>{const m=$("#msg");m.textContent="";
+ if($("#sNome").value.trim().length<3){m.textContent="Preencha o nome completo do responsável.";return}
+ if(!padDirty){m.textContent="Faça a sua assinatura no quadro.";return}
+ if(!$("#sAce").checked){m.textContent="Marque a declaração de concordância.";return}
+ const b=$("#sBtn");b.disabled=true;b.textContent="Assinando…";
+ try{const{data,error}=await sb.rpc("crm_assinar_contrato",{p_token:token,p_nome:$("#sNome").value.trim(),p_doc:$("#sDoc").value.trim(),p_assinatura:padPng(),p_aceite:true});
+  if(error)throw error;if(!data||data.erro){if(data&&["link_invalido","link_expirado","ja_assinado"].includes(data.erro))return erro(data.erro);throw 0}
+  $("#area").hidden=true;$("#feitoD").textContent="Contrato "+(data.numero||"")+" assinado em "+data.assinadoEm+". Código de autenticação: "+data.hash;$("#feito").hidden=false;window.scrollTo(0,0)}
+ catch(e){b.disabled=false;b.textContent="Assinar digitalmente";m.textContent="Não foi possível concluir a assinatura. Verifique a internet e tente de novo."}};
+}
+</script>
+</body>
+</html>
