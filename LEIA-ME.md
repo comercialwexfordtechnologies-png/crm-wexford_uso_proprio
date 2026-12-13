@@ -1,0 +1,57 @@
+# CRM de uso próprio Wexford — Supabase + Vercel
+
+## Arquivos desta pasta
+
+| Arquivo | Para que serve |
+| --- | --- |
+| `index.html` | O CRM inteiro (mesmo visual e funções da versão no Claude), agora salvando no Supabase e com login |
+| `config.js` | Onde você cola a URL e a chave pública do seu projeto Supabase |
+| `logo.webp`, `emblema.webp` | Logo da tela de entrada e emblema do menu |
+| `supabase/001_tabelas.sql` | Cria as tabelas e a segurança (cada usuário só vê os próprios dados) |
+| `supabase/002_importar_dados.sql` | Traz os dados que você já tinha: 3 clientes, 2 despesas, 2 contratos e as configurações |
+
+## Passo a passo
+
+### 1. Criar as tabelas
+Supabase → projeto **CRM de uso próprio Wexford** → **SQL Editor** → **New query** → cole o conteúdo de `supabase/001_tabelas.sql` → **Run**.
+
+### 2. Criar o seu usuário
+**Authentication → Users → Add user → Create new user**: seu e-mail e uma senha forte, com **Auto Confirm User** marcado.
+
+Depois, para ninguém mais criar conta: **Authentication → Sign In / Providers** → desligue **Allow new users to sign up**.
+
+### 3. Importar os seus dados
+Abra `supabase/002_importar_dados.sql`, troque `SEU_EMAIL_AQUI` (linha 10) pelo e-mail do passo 2, cole no **SQL Editor** e clique em **Run**.
+No final aparece a conferência: 3 clientes, 2 despesas e 2 contratos.
+
+> As tabelas têm o prefixo `crm_` (crm_clientes, crm_despesas, crm_contratos, crm_configuracoes) para nunca se misturar com outros projetos.
+
+### 4. Ligar o CRM ao Supabase
+**Project Settings → API**: copie a **Project URL** e a chave **anon public** (ou **publishable**) e cole no `config.js`.
+
+> Nunca use a chave **service_role** (secret) no `config.js`. A chave anon é pública por natureza; quem protege os dados é a segurança (RLS) do passo 1.
+
+### 5. Testar no computador
+Dê dois cliques no `index.html`. Deve aparecer a tela de login. Entre com o e-mail e a senha do passo 2.
+
+### 6. Publicar na Vercel
+1. Crie um repositório no GitHub (conta `comercialwexfordtechnologies-png`), por exemplo `crm-wexford`, e envie os arquivos desta pasta.
+2. Na Vercel: **Add New → Project** → importe o repositório → **Framework Preset: Other**, sem comando de build → **Deploy**.
+3. Opcional: em **Settings → Domains**, ligue um domínio seu, como `crm.wexfordtechnologies.com.br`.
+
+## Recuperação de senha
+- Na tela de login, **Esqueci minha senha** envia um link para o seu e-mail. Ao abrir o link, o CRM mostra a tela **Nova senha**.
+- Já logado, o botão **Trocar senha** no menu muda a senha na hora.
+- Para o link do e-mail voltar para o lugar certo: no Supabase, **Authentication → URL Configuration**, coloque em **Site URL** o endereço do CRM na Vercel (por exemplo `https://crm-wexford.vercel.app`) e adicione o mesmo endereço em **Redirect URLs**.
+- O link de recuperação só funciona com o CRM publicado (Vercel). Abrindo o arquivo direto do computador, o e-mail chega, mas o link não tem para onde voltar.
+- O envio de e-mails padrão do Supabase tem limite de poucos e-mails por hora; para uso próprio é suficiente.
+
+## O que mudou em relação à versão no Claude
+- Tela de login com e-mail e senha, recuperação de senha e botões **Trocar senha** e **Sair** no menu.
+- Os dados ficam no seu Supabase.
+- O botão **Baixar contrato** baixa o arquivo direto no navegador.
+
+## Próximas etapas (quando quiser)
+- Link de assinatura para o cliente assinar à distância (com IP, data e hora).
+- Cobrança automática por e-mail e WhatsApp no vencimento.
+- Integração com o Asaas (boletos e Pix com baixa automática).
