@@ -49,6 +49,12 @@ Dê dois cliques no `index.html`. Deve aparecer a tela de login. Entre com o e-m
 - O link só abre aquele contrato, não dá acesso ao resto do CRM e deixa de funcionar depois da assinatura.
 - Funciona com o CRM publicado na Vercel (pelo arquivo do computador o link não abre para o cliente).
 
+## Cobrança de parcelas e mensalidades
+- Em **Clientes**, cada cliente com parcela ou mensalidade em aberto tem os botões **Cobrar por e-mail** e **Cobrar no WhatsApp**.
+- A mensagem já sai pronta: parcela (ex.: 2 de 3), valor, vencimento, chave Pix e seus contatos. Se estiver vencida, vira "Lembrete".
+- O e-mail abre no seu programa de e-mail (Gmail, Outlook…) para você revisar e enviar. O cliente precisa ter e-mail cadastrado.
+- A chave Pix fica em **Contratos → Dados da Wexford**.
+
 ## Recuperação de senha
 - Na tela de login, **Esqueci minha senha** envia um link para o seu e-mail. Ao abrir o link, o CRM mostra a tela **Nova senha**.
 - Já logado, o botão **Trocar senha** no menu muda a senha na hora.
