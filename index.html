@@ -180,6 +180,8 @@ td.n{text-align:right;white-space:nowrap}
   </div>
   <div class="lab">Seu link de captação · página “Peça seu orçamento”</div>
   <div class="card" id="capBox"></div>
+  <div class="lab">Chatbot do site · atendimento automático que gera leads</div>
+  <div class="card" id="botBox"></div>
   <div class="lab">Leads</div>
   <div class="chips" id="lFiltro"></div>
   <div id="lLista"></div>
@@ -460,7 +462,7 @@ function rLeads(){
  const all=Object.values(S.leads),at=all.filter(x=>!["convertido","descartado"].includes(x.status));
  const q=at.filter(x=>x.temp==="quente"),semC=at.filter(x=>x.status==="novo"),conv=all.filter(x=>x.status==="convertido");
  $("#lKpis").innerHTML=[["Leads quentes",q.length,"ativos agora"],["Sem contato ainda",semC.length,"responda rápido: lead esfria em horas"],["Convertidos",conv.length,"viraram clientes"],["Total ativo",at.length,"quentes, mornos e frios"]].map(k=>'<div class="card kpi"><div class="t">'+k[0]+'</div><div class="v'+(k[0]==="Leads quentes"&&k[1]?" r":"")+'">'+k[1]+'</div><div class="s">'+k[2]+"</div></div>").join("");
- rRadar();rCap();
+ rRadar();rCap();rBot();
  $("#lFiltro").innerHTML=[["ativos","Ativos"],["quente","Quentes"],["novo","Sem contato"],["convertido","Convertidos"],["descartado","Descartados"],["todos","Todos"]].map(([k,n])=>'<button class="chip'+(lF===k?" on":"")+'" data-f="'+k+'">'+n+"</button>").join("");
  let L2=all.filter(x=>lF==="todos"?true:lF==="ativos"?!["convertido","descartado"].includes(x.status):lF==="quente"?x.temp==="quente"&&!["convertido","descartado"].includes(x.status):x.status===lF);
  const ord={quente:0,morno:1,frio:2};L2.sort((a,b)=>(ord[a.temp]??3)-(ord[b.temp]??3)||(b.criado||"").localeCompare(a.criado||""));
@@ -470,6 +472,12 @@ function rLeads(){
 function rRadar(){const cid=($("#rCid").value||"").trim(),sv=$("#rServ").value,fr=RADAR[sv]||RADAR.site,g=q=>"https://www.google.com/search?q="+encodeURIComponent(q)+"&tbs=qdr:m",loc=cid?" "+cid:"";
  const L3=[["Google (último mês)",g('"'+fr[0]+'"'+loc)],["Google · outra frase",g('"'+fr[1]+'"'+loc)],["99Freelas · pedidos",g("site:99freelas.com.br/project "+fr[0].replace(/^preciso de /,""))],["Workana · pedidos",g("site:workana.com/job "+fr[0].replace(/^preciso de /,""))],["GetNinjas · pedidos",g("site:getninjas.com.br "+fr[0].replace(/^preciso de /,"")+loc)],["LinkedIn · publicações","https://www.linkedin.com/search/results/content/?keywords="+encodeURIComponent(fr[0]+loc)+"&sortBy=%22date_posted%22"],["X (Twitter) · recentes","https://x.com/search?q="+encodeURIComponent('"'+fr[0]+'"'+loc)+"&f=live"],["Facebook · publicações","https://www.facebook.com/search/posts/?q="+encodeURIComponent(fr[0]+loc)],["Reddit · r/brdev e afins","https://www.reddit.com/search/?q="+encodeURIComponent(fr[0])+"&sort=new"]];
  $("#rLinks").innerHTML=L3.map(([n,u])=>'<a target="_blank" rel="noopener" href="'+esc(u)+'"><span>'+esc(n)+'</span><span style="color:var(--acc)">Abrir ↗</span></a>').join("");try{localStorage.setItem("wx-rcid",cid)}catch(e){}}
+function rBot(){const box=$("#botBox"),tk=S.config.formToken,C=window.WX_CONFIG||{};if(!box)return;
+ if(!location.protocol.startsWith("http")||!tk){box.innerHTML='<p style="margin:0">O código do chatbot aparece com o CRM aberto pela Vercel e com o link de captação criado.</p>';return}
+ const base=location.origin+location.pathname.replace(/[^/]*$/,""),w=wex();
+ const meu='<script>window.WX_CHAT={supabaseUrl:"'+C.supabaseUrl+'",supabaseKey:"'+C.supabaseKey+'",form:"'+tk+'",logo:"'+base+'emblema.webp"};<\/script>\n<script src="'+base+'chatbot.js" defer><\/script>';
+ const cli='<script>window.WX_CHAT={empresa:"Nome do cliente",whats:"11999999999",cor:"#e4572e",saudacao:"Olá! Como posso ajudar?",servicos:[{id:"Serviço 1",titulo:"Serviço 1",texto:"Descrição do serviço 1."},{id:"Serviço 2",titulo:"Serviço 2",texto:"Descrição do serviço 2."}],faq:[{p:"Qual o horário?",r:"Atendemos de segunda a sábado, das 8h às 18h."}]};<\/script>\n<script src="'+base+'chatbot.js" defer><\/script>';
+ box.innerHTML='<p style="margin:0 0 8px">Um balão de chat com menu de botões: apresenta os serviços, responde dúvidas e, quando o visitante pede orçamento, coleta nome e WhatsApp com consentimento e manda para cá como lead quente. Já está ativo na sua página de orçamento.</p><div class="ct-k" style="margin-top:10px">Para o site da Wexford · cole antes de &lt;/body&gt;</div><textarea readonly id="botMeu" rows="3" style="width:100%;font:12px monospace;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--solid);color:var(--ink)">'+esc(meu)+'</textarea><div class="dact" style="justify-content:flex-start;margin-top:6px"><button class="btn sm" data-cp="botMeu">Copiar código</button></div><div class="ct-k" style="margin-top:12px">Modelo para sites de clientes · os pedidos vão para o WhatsApp do cliente</div><textarea readonly id="botCli" rows="4" style="width:100%;font:12px monospace;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--solid);color:var(--ink)">'+esc(cli)+'</textarea><div class="dact" style="justify-content:flex-start;margin-top:6px"><button class="btn sm" data-cp="botCli">Copiar modelo</button></div>'}
 function rCap(){const tk=S.config.formToken,box=$("#capBox");if(!box)return;
  if(!tk){box.innerHTML='<p style="margin:0 0 10px">Crie a sua página pública de orçamento. Quem preencher cai direto aqui como lead quente.</p><button class="btn pri" id="capGerar">Criar meu link de captação</button>';return}
  if(!location.protocol.startsWith("http")){box.innerHTML='<p style="margin:0">O link de captação aparece com o CRM aberto pela Vercel.</p>';return}
@@ -520,6 +528,7 @@ $("#per").onclick=e=>{const b=e.target.closest("button");if(!b)return;per=b.data
 function bind(v){
  if(v==="leads"){try{$("#rCid").value=localStorage.getItem("wx-rcid")||""}catch(e){}$("#rCid").oninput=$("#rServ").onchange=rRadar;$("#bNovoLead").onclick=()=>abrirLead();
   $("#lFiltro").onclick=e=>{const b=e.target.closest(".chip");if(b){lF=b.dataset.f;rLeads()}};
+  $("#botBox").addEventListener("click",async e=>{const id=e.target.dataset.cp;if(!id)return;try{await navigator.clipboard.writeText($("#"+id).value);e.target.textContent="Copiado"}catch(x){$("#"+id).select();e.target.textContent="Selecionado: Ctrl+C"}});
   $("#capBox").addEventListener("click",async e=>{if(e.target.id==="capGerar"){S.config.formToken=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");await saveCfg();rLeads()}if(e.target.id==="capCopiar"){try{await navigator.clipboard.writeText($("#capUrl").value);e.target.textContent="Copiado"}catch(x){$("#capUrl").select()}}});
   const ll=$("#lLista");ll.addEventListener("change",e=>{const a=e.target.dataset.a,el=e.target.closest(".ld");if(!el||!a)return;const x={...S.leads[el.dataset.id],atualizado:ymd(now())};if(a==="temp")x.temp=e.target.value;if(a==="st")x.status=e.target.value;save("leads",x)});
   ll.addEventListener("click",e=>{const a=e.target.closest("[data-a]"),el=e.target.closest(".ld");if(!a||!el)return;const id=el.dataset.id;if(a.dataset.a==="edl")abrirLead(id);if(a.dataset.a==="conv")converterLead(id);if(a.dataset.a==="wa"){setTimeout(()=>{const x=S.leads[id];if(x&&x.status==="novo")save("leads",{...x,status:"contatado",ultimoContato:ymd(now())})},400)}})}

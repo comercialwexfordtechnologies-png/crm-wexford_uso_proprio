@@ -12,6 +12,7 @@
 | `supabase/003_link_assinatura.sql` | Link de assinatura: funções seguras que mostram e assinam só aquele contrato (já aplicado) |
 | `orcamento.html` | Página pública “Peça seu orçamento”: quem preenche vira lead quente no CRM |
 | `supabase/004_leads.sql` | Tabela de leads e captação segura com consentimento LGPD e limite anti-spam (já aplicado) |
+| `chatbot.js` | Chatbot com menu de botões para qualquer site: gera leads quentes no CRM ou manda para o WhatsApp |
 | `supabase/002_importar_dados.sql` | Traz os dados que você já tinha: 3 clientes, 2 despesas, 2 contratos e as configurações |
 
 ## Passo a passo
@@ -58,6 +59,13 @@ Dê dois cliques no `index.html`. Deve aparecer a tela de login. Entre com o e-m
 - **Virar cliente:** cria o cliente no funil (etapa Qualificados) com os dados e os serviços de interesse.
 - A **Prospecção** (empresas sem site) agora também cai em Leads quentes, como **morno**.
 - Leads só de pessoas que pediram contato ou que publicaram o pedido publicamente; nada de coleta automática de dados.
+
+## Chatbot do site (gratuito, menu de botões)
+- Já está ativo na página de orçamento (balão no canto da tela).
+- Apresenta os serviços, responde dúvidas frequentes, coleta nome, WhatsApp, empresa e cidade com consentimento LGPD e envia para **Leads quentes**, com o resumo da conversa.
+- Para colocar no site da Wexford: em **Leads quentes → Chatbot do site**, copie o código e cole antes de `</body>`.
+- Para sites de clientes: copie o **modelo**, troque empresa, WhatsApp, cor, serviços e perguntas. Sem a parte do Supabase, os pedidos vão direto para o WhatsApp do cliente.
+- Textos padrão (serviços e perguntas) ficam no começo do `chatbot.js` e podem ser trocados pelo `window.WX_CHAT`.
 
 ## Cobrança de parcelas e mensalidades
 - Em **Clientes**, cada cliente com parcela ou mensalidade em aberto tem os botões **Cobrar por e-mail** e **Cobrar no WhatsApp**.
