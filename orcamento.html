@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peça seu orçamento · Wexford Technologies</title>
+<meta name="description" content="Sites, chatbots, CRM e automações para pequenas e médias empresas. Peça seu orçamento.">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070e;--panel:#0b1426;--ink:#e8f0ff;--mute:#8da2c4;--line:rgba(64,120,220,.25);--acc:#1e7bff;--cy:#33d6ff;--ok:#2fe39c;--bad:#ff5b6e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(70% 45% at 50% -5%,rgba(30,123,255,.35),transparent 70%),radial-gradient(1px 1px at 1px 1px,rgba(120,170,255,.14) 1px,transparent 0) 0 0/26px 26px,var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:620px;margin:0 auto;padding:28px 16px 60px}
+.hero{text-align:center;margin-bottom:22px}
+.hero img{width:100%;max-width:520px;border-radius:18px;box-shadow:0 0 0 1px rgba(51,214,255,.25),0 0 60px rgba(30,123,255,.35)}
+h1{font:800 clamp(26px,6vw,34px)/1.1 "Exo 2",sans-serif;margin:20px 0 8px;background:linear-gradient(180deg,#fff,#a9c3ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);margin:0}
+form,.aviso{background:linear-gradient(180deg,#0f1d38,#0a1428);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:12px}
+input,textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#081020;color:var(--ink);min-height:46px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.dois{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+fieldset{border:0;padding:0;margin:4px 0 14px}legend{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.ints{display:flex;flex-wrap:wrap;gap:8px}
+.ints label{display:flex;align-items:center;gap:8px;margin:0;padding:9px 14px;border:1px solid var(--line);border-radius:99px;color:var(--ink);font-weight:500;cursor:pointer;min-height:44px}
+.ints input{width:18px;height:18px;min-height:0;accent-color:var(--acc)}
+.ints label:has(input:checked){border-color:var(--cy);background:rgba(30,123,255,.18)}
+.lgpd{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}.lgpd input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:var(--acc)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{width:100%;border:0;border-radius:12px;padding:14px;font:700 17px "Exo 2",sans-serif;color:#fff;background:linear-gradient(180deg,#3a8dff,#1660e6);box-shadow:0 0 22px rgba(30,123,255,.5);cursor:pointer;min-height:52px}
+button:disabled{opacity:.6}
+#msg{color:var(--bad);margin:10px 0 0;min-height:1em;font-size:14px}
+.aviso{text-align:center}.aviso h2{font:700 24px "Exo 2",sans-serif;margin:0 0 8px}.ok h2{color:var(--ok)}
+.wa{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:12px;background:#1d9e57;color:#fff;text-decoration:none;font-weight:600}
+.rod{text-align:center;color:var(--mute);font-size:13px;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hero"><img src="logo.webp" alt="Wexford Technologies. Automatize, simplifique, cresça.">
+  <h1>Peça seu orçamento</h1><p>Sites, chatbots, CRM e automações para a sua empresa vender mais e trabalhar menos.</p></div>
+ <div id="carregando" class="aviso"><p>Carregando…</p></div>
+ <div id="erro" class="aviso" hidden><h2>Página indisponível</h2><p>Este link de orçamento não está ativo. Fale com a Wexford Technologies pelo Instagram @wexfordtechnologies.</p></div>
+ <div id="feito" class="aviso ok" hidden><h2>Pedido recebido!</h2><p>Obrigado! Vamos falar com você em breve.</p><a class="wa" id="waAgora" target="_blank" rel="noopener" hidden>Falar agora no WhatsApp</a></div>
+ <form id="form" hidden novalidate>
+  <div class="dois"><label>Seu nome *<input id="nome" autocomplete="name" required></label><label>Empresa<input id="empresa" autocomplete="organization"></label></div>
+  <div class="dois"><label>WhatsApp *<input id="whats" inputmode="tel" autocomplete="tel" placeholder="(19) 99999-9999"></label><label>E-mail<input id="email" type="email" autocomplete="email"></label></div>
+  <label>Cidade<input id="cidade" autocomplete="address-level2"></label>
+  <fieldset><legend>O que você precisa?</legend><div class="ints" id="ints"></div></fieldset>
+  <label>Conte um pouco sobre o seu negócio<textarea id="mensagem" rows="4" placeholder="Ex.: tenho uma oficina e quero um site com WhatsApp e agendamento"></textarea></label>
+  <div class="hp" aria-hidden="true"><label>Não preencha<input id="site_url" tabindex="-1" autocomplete="off"></label></div>
+  <label class="lgpd"><input type="checkbox" id="consent"><span>Autorizo a Wexford Technologies a usar estes dados apenas para entrar em contato sobre este orçamento, conforme a LGPD (Lei 13.709/2018). Posso pedir a exclusão a qualquer momento.</span></label>
+  <button id="enviar">Quero meu orçamento</button>
+  <p id="msg" role="alert"></p>
+ </form>
+ <p class="rod">Wexford Technologies · Automatize • Simplifique • Cresça</p>
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=q=>document.querySelector(q);
+const INTS=["Site","Chatbot","CRM","Automação","Redes sociais","Branding","Outro"];
+$("#ints").innerHTML=INTS.map(i=>'<label><input type="checkbox" value="'+i+'">'+i+"</label>").join("");
+const form=new URLSearchParams(location.search).get("f")||"";
+let sb=null,WA="";
+const erro=()=>{$("#carregando").hidden=true;$("#form").hidden=true;$("#erro").hidden=false};
+(async()=>{try{const C=window.WX_CONFIG||{};if(!window.supabase||!C.supabaseUrl)throw 0;
+ sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ const{data,error}=await sb.rpc("crm_form_publico",{p_form:form});if(error||!data||data.erro)return erro();
+ const d=String(data.whats||"").replace(/\D/g,"");if(d)WA="https://wa.me/"+(d.length<=11?"55"+d:d);
+ $("#carregando").hidden=true;$("#form").hidden=false}catch(e){erro()}})();
+const ERR={sem_nome:"Preencha o seu nome.",sem_contato:"Informe um WhatsApp com DDD ou um e-mail.",sem_consentimento:"Marque a autorização para podermos falar com você.",muitos_envios:"Recebemos vários pedidos deste aparelho. Tente de novo mais tarde ou chame no WhatsApp."};
+$("#form").addEventListener("submit",async e=>{e.preventDefault();const m=$("#msg");m.textContent="";
+ if($("#site_url").value){$("#form").hidden=true;$("#feito").hidden=false;return}
+ const nome=$("#nome").value.trim(),whats=$("#whats").value.trim(),email=$("#email").value.trim();
+ if(nome.length<2){m.textContent=ERR.sem_nome;return}
+ if(whats.replace(/\D/g,"").length<10&&!email.includes("@")){m.textContent=ERR.sem_contato;return}
+ if(!$("#consent").checked){m.textContent=ERR.sem_consentimento;return}
+ const b=$("#enviar");b.disabled=true;b.textContent="Enviando…";
+ const ints=[...document.querySelectorAll("#ints input:checked")].map(i=>i.value);
+ try{const{data,error}=await sb.rpc("crm_capturar_lead",{p_form:form,p_nome:nome,p_whats:whats,p_email:email,p_empresa:$("#empresa").value.trim(),p_cidade:$("#cidade").value.trim(),p_interesse:ints,p_mensagem:$("#mensagem").value.trim(),p_consent:true});
+  if(error)throw error;if(!data||data.erro){if(data&&data.erro==="form_invalido")return erro();m.textContent=ERR[data&&data.erro]||"Não foi possível enviar. Tente de novo.";b.disabled=false;b.textContent="Quero meu orçamento";return}
+  $("#form").hidden=true;$("#feito").hidden=false;
+  if(WA){const a=$("#waAgora");a.href=WA+"?text="+encodeURIComponent("Olá! Acabei de pedir um orçamento pelo site. Sou "+nome+(ints.length?" e tenho interesse em "+ints.join(", ").toLowerCase():"")+".");a.hidden=false}
+  window.scrollTo(0,0)}
+ catch(x){b.disabled=false;b.textContent="Quero meu orçamento";m.textContent="Não foi possível enviar. Verifique a internet e tente de novo."}});
+}
+</script>
+</body>
+</html>

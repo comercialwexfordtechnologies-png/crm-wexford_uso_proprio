@@ -10,6 +10,8 @@
 | `supabase/001_tabelas.sql` | Cria as tabelas e a segurança (cada usuário só vê os próprios dados) |
 | `assinar.html` | Página pública onde o cliente lê e assina o contrato pelo link |
 | `supabase/003_link_assinatura.sql` | Link de assinatura: funções seguras que mostram e assinam só aquele contrato (já aplicado) |
+| `orcamento.html` | Página pública “Peça seu orçamento”: quem preenche vira lead quente no CRM |
+| `supabase/004_leads.sql` | Tabela de leads e captação segura com consentimento LGPD e limite anti-spam (já aplicado) |
 | `supabase/002_importar_dados.sql` | Traz os dados que você já tinha: 3 clientes, 2 despesas, 2 contratos e as configurações |
 
 ## Passo a passo
@@ -48,6 +50,14 @@ Dê dois cliques no `index.html`. Deve aparecer a tela de login. Entre com o e-m
 4. No CRM, clique em **Verificar assinatura**: o contrato passa a **Assinado**, com data, hora, IP, aparelho e código de autenticação.
 - O link só abre aquele contrato, não dá acesso ao resto do CRM e deixa de funcionar depois da assinatura.
 - Funciona com o CRM publicado na Vercel (pelo arquivo do computador o link não abre para o cliente).
+
+## Leads quentes
+- **Radar de intenção:** escolha a cidade e o serviço e abra buscas prontas no Google, 99Freelas, Workana, GetNinjas, LinkedIn, X, Facebook e Reddit, com frases de quem está procurando o serviço. Encontrou alguém? **+ Adicionar lead**.
+- **Link de captação:** a página `orcamento.html?f=…` (veja o link no menu). Coloque na bio do Instagram, no site e no WhatsApp Business. Cada pedido entra como lead **quente**, com o consentimento LGPD registrado.
+- **Termômetro:** quente, morno ou frio; status novo, contatado, convertido ou descartado. O botão **WhatsApp** abre a conversa com mensagem pronta e marca o lead como contatado.
+- **Virar cliente:** cria o cliente no funil (etapa Qualificados) com os dados e os serviços de interesse.
+- A **Prospecção** (empresas sem site) agora também cai em Leads quentes, como **morno**.
+- Leads só de pessoas que pediram contato ou que publicaram o pedido publicamente; nada de coleta automática de dados.
 
 ## Cobrança de parcelas e mensalidades
 - Em **Clientes**, cada cliente com parcela ou mensalidade em aberto tem os botões **Cobrar por e-mail** e **Cobrar no WhatsApp**.

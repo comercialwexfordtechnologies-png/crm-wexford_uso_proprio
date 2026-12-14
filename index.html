@@ -38,6 +38,7 @@ button{cursor:pointer}
 .brand b{background:linear-gradient(180deg,#fff,#9fb7dc);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:800!important;letter-spacing:.02em!important}
 .brand small{color:var(--cy)!important}
 .nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#c6d4ec;transition:background .2s,box-shadow .2s;text-decoration:none;font-weight:500;min-height:44px}
+.navb{margin-left:auto;background:#ff5b3a;color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px}
 .nav a:hover{background:rgba(30,123,255,.1)}
 .nav a.on{background:linear-gradient(90deg,rgba(30,123,255,.35),rgba(30,123,255,.08));color:#fff;box-shadow:inset 3px 0 0 var(--cy),0 0 18px rgba(30,123,255,.25)}
 .nav a.on svg{stroke:var(--cy)}
@@ -111,6 +112,7 @@ if(visto){sp.hidden=true}else{document.getElementById("spGo").addEventListener("
   <nav class="nav" id="nav">
     <a href="#visao" data-v="visao"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Visão geral</a>
     <a href="#clientes" data-v="clientes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>Clientes</a>
+    <a href="#leads" data-v="leads"><svg viewBox="0 0 24 24"><path d="M12 3c2 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1-4 2.5-5.5.2 1.8 1 2.8 2 3.3C11 8.5 11.5 5.5 12 3z"/></svg>Leads quentes<span id="navLeads" class="navb" hidden></span></a>
     <a href="#funil" data-v="funil"><svg viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></svg>Funil de clientes</a>
     <a href="#sites" data-v="sites"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Sites e domínios</a>
     <a href="#contratos" data-v="contratos"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 13h6M10 17h4"/></svg>Contratos</a>
@@ -166,6 +168,23 @@ td.n{text-align:right;white-space:nowrap}
   <table class="stack"><thead><tr><th>Cliente</th><th>CPF/CNPJ</th><th>Projetos</th><th>Etapa</th><th>Criação</th><th>Mensalidade</th><th>Ações</th></tr></thead><tbody id="cliRows"></tbody></table>
 </section>
 </template>
+<template id="tpl-leads">
+<section id="v-leads">
+  <div class="head"><div><h1>Leads quentes</h1><p>Quem está procurando site, chatbot, CRM ou automação, e quem pediu orçamento para você.</p></div><button class="btn pri" id="bNovoLead">+ Adicionar lead</button></div>
+  <div class="grid" id="lKpis"></div>
+  <div class="lab">Radar de intenção · buscas públicas prontas</div>
+  <div class="card">
+    <div class="f2"><label class="f">Cidade ou região<input id="rCid" placeholder="Ex.: Campinas"></label><label class="f">Serviço<select id="rServ"><option value="site">Site</option><option value="chatbot">Chatbot / WhatsApp</option><option value="crm">CRM</option><option value="automacao">Automação</option><option value="redes">Redes sociais</option></select></label></div>
+    <div class="nichos" id="rLinks"></div>
+    <p style="color:var(--mute);font-size:13px;margin:12px 0 0">Abra as buscas, veja quem pediu o serviço e use “+ Adicionar lead” para registrar. Os pedidos em plataformas de freelancers (99Freelas, Workana, GetNinjas) são os mais quentes: a pessoa já quer contratar.</p>
+  </div>
+  <div class="lab">Seu link de captação · página “Peça seu orçamento”</div>
+  <div class="card" id="capBox"></div>
+  <div class="lab">Leads</div>
+  <div class="chips" id="lFiltro"></div>
+  <div id="lLista"></div>
+</section>
+</template>
 <template id="tpl-funil">
 <section id="v-funil">
   <div class="head"><div><h1>Funil de clientes</h1><p id="fCount">Arraste os cartões entre as colunas ou use “Mover para”.</p></div>
@@ -200,6 +219,11 @@ td.n{text-align:right;white-space:nowrap}
 .ct ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ct li{padding-left:22px;position:relative;line-height:1.55}.ck{position:absolute;left:0;color:var(--ok);font-weight:700}
 .ct p{margin:0 0 8px}.ct-foot{font-size:12px;color:var(--mute);text-align:center;margin-top:12px!important}
 .ct-sig{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.ct-sig img{background:#fff;border-radius:8px;width:260px;max-width:100%;border:1px solid var(--line)}
+.ld{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--t);border-radius:14px;padding:14px;margin-bottom:10px}
+.ld h4{margin:0 0 2px;font:600 16px "Exo 2",sans-serif}.ld .k{font-size:13px;color:var(--mute)}.ld .msg{font-size:14px;margin:8px 0 0;white-space:pre-wrap}
+.ld .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;justify-content:flex-end}
+.ld select{padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--solid);color:var(--ink);min-height:34px}
+@media(max-width:700px){.ld{grid-template-columns:1fr}.ld .acts{justify-content:flex-start}}
 .ctl{display:grid;gap:14px;grid-template-columns:minmax(0,280px) minmax(0,1fr)}
 @media(max-width:900px){.ctl{grid-template-columns:1fr}}
 .clist{display:grid;gap:8px}
@@ -243,7 +267,7 @@ dialog h2{font-size:22px;margin-bottom:6px}
   </div>
   <div class="card" style="margin-top:14px"><h3 style="font-size:18px">Anotar empresa encontrada</h3>
     <form id="pForm"><div class="f2"><label class="f">Empresa<input name="empresa" required></label><label class="f">WhatsApp<input name="whats" inputmode="tel"></label><label class="f">Nicho<input name="nicho"></label><label class="f">Cidade<input name="cidade"></label></div>
-    <button class="btn pri">Adicionar na coluna Fila</button> <span id="pOk" style="color:var(--ok);font-weight:600"></span></form>
+    <button class="btn pri">Adicionar em Leads quentes</button> <span id="pOk" style="color:var(--ok);font-weight:600"></span></form>
   </div>
 </section>
 </template>
@@ -293,7 +317,7 @@ const https=u=>/^https:\/\//i.test(u||"")?u:"";
 const waLink=w=>{let d=String(w||"").replace(/\D/g,"");if(!d)return"";if(d.length<=11)d="55"+d;return"https://wa.me/"+d};
 
 const CFG=window.WX_CONFIG||{},semConfig=!CFG.supabaseUrl||!CFG.supabaseKey||/COLE_AQUI/.test(CFG.supabaseUrl+CFG.supabaseKey);
-const S={clientes:{},despesas:{},contratos:{},config:{meta:5000}};
+const S={clientes:{},despesas:{},contratos:{},leads:{},config:{meta:5000}};
 let db=null,uidUser=null,live=false,per="mes",selC=null;
 const exemplo=()=>{const t=now(),d=n=>{const x=new Date(t);x.setDate(x.getDate()-n);return ymd(x)};
  [["Barbearia Exemplo","Barbearia","Sumaré SP","fila",997,150,d(1)],["Clínica Odonto Exemplo","Odontologia","Campinas SP","qualificado",2500,250,d(4)],["Oficina Exemplo","Oficina mecânica","Hortolândia SP","followup",2500,200,d(6)],["Nutri Exemplo","Nutricionista","Sumaré SP","negociacao",1500,150,d(9)],["Pet Shop Exemplo","Pet shop","Campinas SP","ganho",2500,200,d(20)]].forEach(([e,n,c,et,v,m,cr],i)=>{const id="ex"+i;S.clientes[id]={id,empresa:e,nicho:n,cidade:c,etapa:et,valor:v,mensal:m,criado:cr,atualizado:cr,ultimoContato:cr,ganhoEm:et==="ganho"?d(2):"",venceDia:10,domVence:d(-20),hospVence:d(-200),whats:"",site:"",contato:"Cliente exemplo "+(i+1),doc:"",projetos:[["site"],["site","chatbot"],["site","redes"],["branding"],["site","crm"]][i]}})};
@@ -319,7 +343,8 @@ function rVisao(){
  const tk=gp.length?fat/gp.length:0;
  const ciclos=gp.map(c=>dias(c.criado,c.ganhoEm)).filter(n=>n>=0),ciclo=ciclos.length?ciclos.reduce((a,b)=>a+b,0)/ciclos.length:0;
  const pagas=g.filter(c=>c.pagoMes===mesAtual()).reduce((s,c)=>s+num(c.mensal),0);
- const K=[["Clientes cadastrados",cs.length,cs.filter(c=>inPer(c.criado)).length+" novo(s) no período · "+g.length+" ativo(s)",""],["Dinheiro na mesa",brl(mesa.reduce((s,c)=>s+num(c.valor),0)),mesa.length+" cliente(s) ainda não fechado(s)",""],["Projeção do mês",brl(proj),"no ritmo atual de vendas","g"],["Ticket médio",brl(tk),"por site vendido no período",""],["Ciclo médio de venda",ciclo.toFixed(1).replace(".",",")+" dias","do primeiro contato ao fechamento",""],["Sites vendidos",gp.length,"de "+cs.filter(c=>inPer(c.criado)).length+" clientes novos no período",""],["Faturamento",brl(fat),"implantação de projetos no período","g"],["Mensalidades ativas",brl(mrr),g.filter(c=>num(c.mensal)>0).length+" clientes pagando por mês",""],["A receber em parcelas",brl(cs.reduce((s,c)=>{const p=parc(c);return s+(p&&c.etapa==="ganho"?p.resta:0)},0)),cs.filter(c=>{const p=parc(c);return p&&c.etapa==="ganho"&&p.atrasada}).length+" parcela(s) atrasada(s)",""],["Lucro do período",brl(fat-desp),"despesas: "+brl(desp),fat-desp<0?"r":""]];
+ const lq=Object.values(S.leads).filter(x=>x.temp==="quente"&&!["convertido","descartado"].includes(x.status));
+ const K=[["Leads quentes",lq.length,lq.filter(x=>x.status==="novo").length+" sem contato ainda",lq.length?"r":""],["Clientes cadastrados",cs.length,cs.filter(c=>inPer(c.criado)).length+" novo(s) no período · "+g.length+" ativo(s)",""],["Dinheiro na mesa",brl(mesa.reduce((s,c)=>s+num(c.valor),0)),mesa.length+" cliente(s) ainda não fechado(s)",""],["Projeção do mês",brl(proj),"no ritmo atual de vendas","g"],["Ticket médio",brl(tk),"por site vendido no período",""],["Ciclo médio de venda",ciclo.toFixed(1).replace(".",",")+" dias","do primeiro contato ao fechamento",""],["Sites vendidos",gp.length,"de "+cs.filter(c=>inPer(c.criado)).length+" clientes novos no período",""],["Faturamento",brl(fat),"implantação de projetos no período","g"],["Mensalidades ativas",brl(mrr),g.filter(c=>num(c.mensal)>0).length+" clientes pagando por mês",""],["A receber em parcelas",brl(cs.reduce((s,c)=>{const p=parc(c);return s+(p&&c.etapa==="ganho"?p.resta:0)},0)),cs.filter(c=>{const p=parc(c);return p&&c.etapa==="ganho"&&p.atrasada}).length+" parcela(s) atrasada(s)",""],["Lucro do período",brl(fat-desp),"despesas: "+brl(desp),fat-desp<0?"r":""]];
  $("#kpis").innerHTML=K.map(k=>'<div class="card kpi"><div class="t">'+esc(k[0])+'</div><div class="v '+k[3]+'">'+esc(k[1])+'</div><div class="s">'+esc(k[2])+"</div></div>").join("");
  const meta=num(S.config.meta)||0,real=fm+pagas,pct=meta?Math.min(100,real/meta*100):0;
  $("#mPct").textContent=Math.round(pct)+"%";$("#mBar").style.width=pct+"%";
@@ -424,13 +449,46 @@ function rProsp(){const cid=($("#pCid").value||"").trim(),o=($("#pOutro").value|
  $("#pLinks").innerHTML=list.map(n=>'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+encodeURIComponent(n+(cid?" em "+cid:""))+'"><span>'+esc(n)+'</span><span style="color:var(--acc)">Abrir ↗</span></a>').join("");
  try{localStorage.setItem("wx-cid",cid)}catch(e){}}
 
-const VIEWS={visao:rVisao,clientes:rClientes,funil:rFunil,sites:rSites,contratos:rContratos,prospectar:rProsp};
+
+
+const TEMP=[["quente","Quente","#ff5b3a"],["morno","Morno","#ffc35a"],["frio","Frio","#5aa9ff"]];
+const LST=[["novo","Novo"],["contatado","Contatado"],["convertido","Convertido"],["descartado","Descartado"]];
+const INTS=["Site","Chatbot","CRM","Automação","Redes sociais","Branding","Outro"];
+const RADAR={site:["preciso de um site","alguém indica quem faz site","orçamento de site","criar site para minha empresa"],chatbot:["chatbot para whatsapp","atendimento automático whatsapp","preciso de um chatbot"],crm:["preciso de um CRM","sistema para organizar clientes","CRM para minha empresa"],automacao:["automação para empresa","automatizar atendimento","preciso automatizar"],redes:["preciso de social media","quem cuida de instagram","gestão de redes sociais"]};
+let lF="ativos";
+function rLeads(){
+ const all=Object.values(S.leads),at=all.filter(x=>!["convertido","descartado"].includes(x.status));
+ const q=at.filter(x=>x.temp==="quente"),semC=at.filter(x=>x.status==="novo"),conv=all.filter(x=>x.status==="convertido");
+ $("#lKpis").innerHTML=[["Leads quentes",q.length,"ativos agora"],["Sem contato ainda",semC.length,"responda rápido: lead esfria em horas"],["Convertidos",conv.length,"viraram clientes"],["Total ativo",at.length,"quentes, mornos e frios"]].map(k=>'<div class="card kpi"><div class="t">'+k[0]+'</div><div class="v'+(k[0]==="Leads quentes"&&k[1]?" r":"")+'">'+k[1]+'</div><div class="s">'+k[2]+"</div></div>").join("");
+ rRadar();rCap();
+ $("#lFiltro").innerHTML=[["ativos","Ativos"],["quente","Quentes"],["novo","Sem contato"],["convertido","Convertidos"],["descartado","Descartados"],["todos","Todos"]].map(([k,n])=>'<button class="chip'+(lF===k?" on":"")+'" data-f="'+k+'">'+n+"</button>").join("");
+ let L2=all.filter(x=>lF==="todos"?true:lF==="ativos"?!["convertido","descartado"].includes(x.status):lF==="quente"?x.temp==="quente"&&!["convertido","descartado"].includes(x.status):x.status===lF);
+ const ord={quente:0,morno:1,frio:2};L2.sort((a,b)=>(ord[a.temp]??3)-(ord[b.temp]??3)||(b.criado||"").localeCompare(a.criado||""));
+ $("#lLista").innerHTML=L2.length?L2.map(x=>{const t=TEMP.find(t=>t[0]===x.temp)||TEMP[1],w=waLink(x.whats),dd=x.criado?dias(x.criado,ymd(now())):0;
+  return'<div class="ld" data-id="'+esc(x.id)+'" style="--t:'+t[2]+'"><div><div class="k">'+esc(x.origem||"Manual")+" · "+(dd?"há "+dd+" dia(s)":"hoje")+(x.cidade?" · "+esc(x.cidade):"")+"</div><h4>"+esc(x.nome||x.empresa||"Sem nome")+(x.empresa&&x.nome?' <span class="k">· '+esc(x.empresa)+"</span>":"")+"</h4>"+((x.interesse||[]).length?'<div class="ptags" style="margin:6px 0 0">'+x.interesse.map(i=>"<span>"+esc(i)+"</span>").join("")+"</div>":"")+(x.mensagem?'<div class="msg">'+esc(x.mensagem)+"</div>":"")+'<div class="k" style="margin-top:6px">'+[x.whats,x.email,x.link&&/^https:\/\//.test(x.link)?'<a href="'+esc(x.link)+'" target="_blank" rel="noopener">ver publicação</a>':""].filter(Boolean).map(v=>v.startsWith("<a")?v:esc(v)).join(" · ")+'</div></div><div class="acts"><select data-a="temp" aria-label="Temperatura">'+TEMP.map(t=>'<option value="'+t[0]+'"'+(t[0]===x.temp?" selected":"")+">"+t[1]+"</option>").join("")+'</select><select data-a="st" aria-label="Status">'+LST.map(s=>'<option value="'+s[0]+'"'+(s[0]===x.status?" selected":"")+">"+s[1]+"</option>").join("")+"</select>"+(w?'<a class="btn sm wa" data-a="wa" target="_blank" rel="noopener" href="'+esc(w+"?text="+encodeURIComponent("Olá"+(x.nome?", "+x.nome.split(" ")[0]:"")+"! Aqui é da "+wex().nome+". Vi que você procura "+((x.interesse||[]).join(", ")||"nossos serviços").toLowerCase()+". Posso te ajudar com isso?"))+'">WhatsApp</a>':"")+(x.status!=="convertido"?'<button class="btn sm pri" data-a="conv">Virar cliente</button>':"")+'<button class="btn sm" data-a="edl">Editar</button></div></div>'}).join(""):'<div class="card empty">Nenhum lead aqui ainda. Use o radar, divulgue o seu link de captação ou adicione manualmente.</div>';
+}
+function rRadar(){const cid=($("#rCid").value||"").trim(),sv=$("#rServ").value,fr=RADAR[sv]||RADAR.site,g=q=>"https://www.google.com/search?q="+encodeURIComponent(q)+"&tbs=qdr:m",loc=cid?" "+cid:"";
+ const L3=[["Google (último mês)",g('"'+fr[0]+'"'+loc)],["Google · outra frase",g('"'+fr[1]+'"'+loc)],["99Freelas · pedidos",g("site:99freelas.com.br/project "+fr[0].replace(/^preciso de /,""))],["Workana · pedidos",g("site:workana.com/job "+fr[0].replace(/^preciso de /,""))],["GetNinjas · pedidos",g("site:getninjas.com.br "+fr[0].replace(/^preciso de /,"")+loc)],["LinkedIn · publicações","https://www.linkedin.com/search/results/content/?keywords="+encodeURIComponent(fr[0]+loc)+"&sortBy=%22date_posted%22"],["X (Twitter) · recentes","https://x.com/search?q="+encodeURIComponent('"'+fr[0]+'"'+loc)+"&f=live"],["Facebook · publicações","https://www.facebook.com/search/posts/?q="+encodeURIComponent(fr[0]+loc)],["Reddit · r/brdev e afins","https://www.reddit.com/search/?q="+encodeURIComponent(fr[0])+"&sort=new"]];
+ $("#rLinks").innerHTML=L3.map(([n,u])=>'<a target="_blank" rel="noopener" href="'+esc(u)+'"><span>'+esc(n)+'</span><span style="color:var(--acc)">Abrir ↗</span></a>').join("");try{localStorage.setItem("wx-rcid",cid)}catch(e){}}
+function rCap(){const tk=S.config.formToken,box=$("#capBox");if(!box)return;
+ if(!tk){box.innerHTML='<p style="margin:0 0 10px">Crie a sua página pública de orçamento. Quem preencher cai direto aqui como lead quente.</p><button class="btn pri" id="capGerar">Criar meu link de captação</button>';return}
+ if(!location.protocol.startsWith("http")){box.innerHTML='<p style="margin:0">O link de captação aparece com o CRM aberto pela Vercel.</p>';return}
+ const u=location.origin+location.pathname.replace(/[^/]*$/,"")+"orcamento.html?f="+tk;
+ box.innerHTML='<p style="margin:0 0 8px">Coloque este link na bio do Instagram, no site da Wexford, no WhatsApp Business e nos anúncios.</p><input readonly id="capUrl" value="'+esc(u)+'" style="width:100%;font-size:13px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--solid);color:var(--ink)"><div class="dact" style="justify-content:flex-start"><button class="btn" id="capCopiar">Copiar link</button><a class="btn" target="_blank" rel="noopener" href="'+esc(u)+'">Ver a página</a></div>'}
+function abrirLead(id){const x=id?S.leads[id]:{temp:"quente",status:"novo",interesse:[]};small(id?"Editar lead":"Novo lead",'<label class="f">Nome<input name="nome" value="'+esc(x.nome||"")+'"></label><label class="f">Empresa<input name="empresa" value="'+esc(x.empresa||"")+'"></label><label class="f">WhatsApp<input name="whats" inputmode="tel" value="'+esc(x.whats||"")+'"></label><label class="f">E-mail<input name="email" type="email" value="'+esc(x.email||"")+'"></label><label class="f">Cidade<input name="cidade" value="'+esc(x.cidade||"")+'"></label><label class="f">Origem<input name="origem" value="'+esc(x.origem||"Radar")+'"></label><label class="f">Link da publicação (opcional)<input name="link" placeholder="https://…" value="'+esc(x.link||"")+'"></label><label class="f">Temperatura<select name="temp">'+TEMP.map(t=>'<option value="'+t[0]+'"'+(t[0]===x.temp?" selected":"")+">"+t[1]+"</option>").join("")+'</select></label><fieldset class="f" style="grid-column:1/-1"><legend>Interesse</legend><div class="checks">'+INTS.map(i=>'<label><input type="checkbox" name="int" value="'+i+'"'+((x.interesse||[]).includes(i)?" checked":"")+">"+i+"</label>").join("")+'</div></fieldset><label class="f" style="grid-column:1/-1">Anotações<textarea name="mensagem" rows="3">'+esc(x.mensagem||"")+"</textarea></label>"+(id?'<button type="button" class="btn dan" id="ldDel" style="grid-column:1/-1">Excluir lead</button>':""),f=>{const t=ymd(now()),o={...(id?S.leads[id]:{id:"ld"+uid(),criado:t,status:"novo"}),nome:f.nome.value.trim(),empresa:f.empresa.value.trim(),whats:f.whats.value.trim(),email:f.email.value.trim(),cidade:f.cidade.value.trim(),origem:f.origem.value.trim()||"Manual",link:f.link.value.trim(),temp:f.temp.value,interesse:[...f.querySelectorAll("input[name=int]:checked")].map(i=>i.value),mensagem:f.mensagem.value.trim(),atualizado:t};if(!o.nome&&!o.empresa)return;save("leads",o)});
+ const d=$("#ldDel");if(d)d.onclick=()=>{if(d.dataset.sure){del("leads",id);$("#dSmall").close()}else{d.dataset.sure="1";d.textContent="Confirmar exclusão"}}}
+function converterLead(id){const x=S.leads[id];if(!x)return;const t=ymd(now()),mp={Site:"site",Chatbot:"chatbot",CRM:"crm",Branding:"branding","Redes sociais":"redes"};
+ const c={id:uid(),empresa:x.empresa||x.nome,contato:x.nome||"",whats:x.whats||"",email:x.email||"",cidade:x.cidade||"",etapa:"qualificado",origem:"Lead: "+(x.origem||""),valor:0,mensal:0,projetos:(x.interesse||[]).map(i=>mp[i]).filter(Boolean),obs:x.mensagem||"",criado:t,atualizado:t,ultimoContato:t};
+ save("clientes",c);save("leads",{...x,status:"convertido",clienteId:c.id,atualizado:t});location.hash="funil"}
+function badgeLeads(){const n=Object.values(S.leads).filter(x=>x.temp==="quente"&&x.status==="novo").length,b=$("#navLeads");if(b){b.hidden=!n;b.textContent=n}}
+
+const VIEWS={visao:rVisao,leads:rLeads,clientes:rClientes,funil:rFunil,sites:rSites,contratos:rContratos,prospectar:rProsp};
 let built={};
 function view(){let v=(location.hash||"#visao").slice(1);if(!VIEWS[v])v="visao";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
  if(v!=="visao"&&!built[v]){$("#main").appendChild($("#tpl-"+v).content.cloneNode(true));built[v]=1;bind(v)}
  document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="v-"+v);render()}
-function render(){note();if(!$("#splash").hidden)spSub();const v=(location.hash||"#visao").slice(1);if(v==="contratos"&&$("#ctEdit"))return;(VIEWS[v]||rVisao)()}
+function render(){badgeLeads();note();if(!$("#splash").hidden)spSub();const v=(location.hash||"#visao").slice(1);if(v==="contratos"&&$("#ctEdit"))return;(VIEWS[v]||rVisao)()}
 
 const ETsel=()=>ET.map(e=>'<option value="'+e[0]+'">'+e[1]+"</option>").join("");
 let editId=null;
@@ -460,6 +518,11 @@ $("#bDesp").onclick=()=>small("Nova despesa",'<label class="f">Descrição<input
 $("#per").onclick=e=>{const b=e.target.closest("button");if(!b)return;per=b.dataset.p;document.querySelectorAll("#per button").forEach(x=>x.classList.toggle("on",x===b));rVisao()};
 
 function bind(v){
+ if(v==="leads"){try{$("#rCid").value=localStorage.getItem("wx-rcid")||""}catch(e){}$("#rCid").oninput=$("#rServ").onchange=rRadar;$("#bNovoLead").onclick=()=>abrirLead();
+  $("#lFiltro").onclick=e=>{const b=e.target.closest(".chip");if(b){lF=b.dataset.f;rLeads()}};
+  $("#capBox").addEventListener("click",async e=>{if(e.target.id==="capGerar"){S.config.formToken=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");await saveCfg();rLeads()}if(e.target.id==="capCopiar"){try{await navigator.clipboard.writeText($("#capUrl").value);e.target.textContent="Copiado"}catch(x){$("#capUrl").select()}}});
+  const ll=$("#lLista");ll.addEventListener("change",e=>{const a=e.target.dataset.a,el=e.target.closest(".ld");if(!el||!a)return;const x={...S.leads[el.dataset.id],atualizado:ymd(now())};if(a==="temp")x.temp=e.target.value;if(a==="st")x.status=e.target.value;save("leads",x)});
+  ll.addEventListener("click",e=>{const a=e.target.closest("[data-a]"),el=e.target.closest(".ld");if(!a||!el)return;const id=el.dataset.id;if(a.dataset.a==="edl")abrirLead(id);if(a.dataset.a==="conv")converterLead(id);if(a.dataset.a==="wa"){setTimeout(()=>{const x=S.leads[id];if(x&&x.status==="novo")save("leads",{...x,status:"contatado",ultimoContato:ymd(now())})},400)}})}
  if(v==="clientes"){$("#bCadastro").onclick=()=>abrirCli(null,"ganho");$("#cliBusca").oninput=rClientes;$("#cliFiltro").onclick=e=>{const b=e.target.closest(".chip");if(b){cliF=b.dataset.p;rClientes()}};$("#cliRows").addEventListener("click",e=>{const a=e.target.closest("[data-a]"),tr=e.target.closest("tr");if(!a||!tr)return;if(a.dataset.a==="edit")abrirCli(tr.dataset.id);if(a.dataset.a==="parc"){const c={...S.clientes[tr.dataset.id]};c.pagas=(parseInt(c.pagas)||0)+1;c.atualizado=ymd(now());save("clientes",c)}})}
  if(v==="funil"){$("#bNovo").onclick=()=>abrirCli();$("#fBusca").oninput=rFunil;const bd=$("#board");
   bd.addEventListener("click",e=>{const a=e.target.closest("[data-a]"),l=e.target.closest(".lead");if(!a||!l)return;const id=l.dataset.id;if(a.dataset.a==="edit")abrirCli(id);if(a.dataset.a==="contr")novoContrato(id);if(a.dataset.a==="wa"){setTimeout(()=>{const c={...S.clientes[id]};if(c.id){c.ultimoContato=ymd(now());save("clientes",c)}},400)}});
@@ -490,7 +553,7 @@ function bind(v){
    if(id==="cDel"){if(e.target.dataset.sure){del("contratos",k.id);selC=null;$("#cDoc").innerHTML="";rContratos()}else{e.target.dataset.sure="1";e.target.textContent="Confirmar exclusão"}}
    if(id==="cBaixar"){const html='<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Contrato '+esc(k.numero)+'</title><style>'+CT_CSS_PRINT+'</style><body>'+ctrHTML(k)+'</body></html>';const url=URL.createObjectURL(new Blob([html],{type:"text/html"}));const a=document.createElement("a");a.href=url;a.download="Contrato "+(k.numero||"")+" "+k.empresa.replace(/[^\p{L}\p{N} _-]/gu,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);e.target.textContent="Baixado"}})}
  if(v==="prospectar"){try{$("#pCid").value=localStorage.getItem("wx-cid")||""}catch(e){}$("#pCid").oninput=$("#pOutro").oninput=rProsp;
-  $("#pForm").addEventListener("submit",e=>{e.preventDefault();const f=e.target,t=ymd(now());save("clientes",{id:uid(),empresa:f.empresa.value.trim(),whats:f.whats.value.trim(),nicho:f.nicho.value.trim(),cidade:f.cidade.value.trim()||$("#pCid").value.trim(),etapa:"fila",origem:"Prospecção",valor:0,mensal:0,criado:t,atualizado:t,ultimoContato:t,obs:"Sem site (prospecção)"});$("#pOk").textContent="Adicionado: "+f.empresa.value.trim();f.reset()})}
+  $("#pForm").addEventListener("submit",e=>{e.preventDefault();const f=e.target,t=ymd(now());save("leads",{id:"ld"+uid(),empresa:f.empresa.value.trim(),nome:"",whats:f.whats.value.trim(),cidade:f.cidade.value.trim()||$("#pCid").value.trim(),origem:"Prospecção (sem site)",temp:"morno",status:"novo",interesse:["Site"],mensagem:f.nicho.value.trim()?"Nicho: "+f.nicho.value.trim():"",criado:t,atualizado:t});$("#pOk").textContent="Adicionado: "+f.empresa.value.trim();f.reset()})}
 }
 
 window.addEventListener("hashchange",view);
@@ -501,10 +564,10 @@ exemplo();view();$("#savestate").textContent="Modo exemplo";
 
 let sb=null,userId=null;
 async function carregar(){$("#savestate").textContent="Carregando…";try{
- const[c,d,k,g]=await Promise.all([sb.from("crm_clientes").select("dados"),sb.from("crm_despesas").select("dados"),sb.from("crm_contratos").select("dados"),sb.from("crm_configuracoes").select("dados").maybeSingle()]);
+ const[c,d,k,g,l]=await Promise.all([sb.from("crm_clientes").select("dados"),sb.from("crm_despesas").select("dados"),sb.from("crm_contratos").select("dados"),sb.from("crm_configuracoes").select("dados").maybeSingle(),sb.from("crm_leads").select("dados")]);
  const er=[c,d,k,g].find(x=>x.error);if(er)throw er.error;
  const map=r=>{const o={};(r.data||[]).forEach(x=>{if(x.dados&&x.dados.id)o[x.dados.id]={...x.dados}});return o};
- S.clientes=map(c);S.despesas=map(d);S.contratos=map(k);S.config={meta:5000,...((g.data&&g.data.dados)||{})};
+ S.clientes=map(c);S.despesas=map(d);S.contratos=map(k);S.leads=l.error?{}:map(l);S.config={meta:5000,...((g.data&&g.data.dados)||{})};
  live=true;db=true;$("#savestate").textContent="Tudo salvo";render()}catch(e){console.error("carregar",e);db=false;live=false;render();$("#savestate").textContent="Erro ao carregar"}}
 function telaLogin(on,modo){$("#login").hidden=!on;if(!on)return;$("#splash").hidden=true;modo=modo||"lg";["lg","rc","ns"].forEach(m=>$("#"+m+"Form").hidden=m!==modo);setTimeout(()=>{const i=$("#"+modo+"Form input");if(i)i.focus()},50)}
 let recuperando=false;
