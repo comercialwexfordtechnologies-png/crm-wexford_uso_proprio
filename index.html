@@ -113,6 +113,7 @@ if(visto){sp.hidden=true}else{document.getElementById("spGo").addEventListener("
     <a href="#visao" data-v="visao"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Visão geral</a>
     <a href="#clientes" data-v="clientes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>Clientes</a>
     <a href="#leads" data-v="leads"><svg viewBox="0 0 24 24"><path d="M12 3c2 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1-4 2.5-5.5.2 1.8 1 2.8 2 3.3C11 8.5 11.5 5.5 12 3z"/></svg>Leads quentes<span id="navLeads" class="navb" hidden></span></a>
+    <a href="#briefings" data-v="briefings"><svg viewBox="0 0 24 24"><path d="M8 4h8l2 2v14H6V6z"/><path d="M9 10h6M9 14h6M9 18h3"/><path d="M9 3h6v3H9z"/></svg>Briefings<span id="navBf" class="navb" hidden></span></a>
     <a href="#funil" data-v="funil"><svg viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></svg>Funil de clientes</a>
     <a href="#sites" data-v="sites"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Sites e domínios</a>
     <a href="#contratos" data-v="contratos"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 13h6M10 17h4"/></svg>Contratos</a>
@@ -185,6 +186,26 @@ td.n{text-align:right;white-space:nowrap}
   <div class="lab">Leads</div>
   <div class="chips" id="lFiltro"></div>
   <div id="lLista"></div>
+</section>
+</template>
+<template id="tpl-briefings">
+<section id="v-briefings">
+  <style>
+  .bfbar{height:8px;border-radius:99px;background:rgba(120,160,230,.18);overflow:hidden;min-width:70px}.bfbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--cy))}
+  .bfgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}.bfgrid>div>.card{margin-bottom:14px}
+  @media(max-width:900px){.bfgrid{grid-template-columns:minmax(0,1fr)}}
+  .bfsec{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.bfsec h4{margin:0 0 6px;font-size:15px;color:var(--cy)}
+  .bfsec dl,.bfdl{margin:0}.bfsec dt,.bfdl dt{font-weight:600;font-size:14px;margin-top:6px}.bfsec dd,.bfdl dd{margin:0;color:var(--mute);white-space:pre-wrap;word-break:break-word;font-size:14px}
+  .bful{margin:0;padding-left:18px;font-size:14px}.bful li{margin:3px 0}
+  .bfnota{border-left:3px solid var(--acc);padding:4px 10px;margin:6px 0;font-size:14px;white-space:pre-wrap}.bfnota small{color:var(--mute)}
+  .bfck{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:14px;min-height:36px}.bfck input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--acc)}
+  .bfq{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}.bfq.off{opacity:.55}
+  #v-briefings input,#v-briefings select,#v-briefings textarea{background:#081020;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink);min-height:40px}
+  #dBf{width:min(640px,94vw)}#dBf input,#dBf select,#dBf textarea{width:100%;background:#081020;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink);min-height:40px}
+  </style>
+  <div class="head"><div><h1>Briefings</h1><p>Transforme a conversa comercial em um plano de site. O cliente responde por um link individual.</p></div>
+  <div class="tools"><button class="btn" id="bfModelos">Modelos</button><button class="btn pri" id="bfNovo">+ Novo briefing</button></div></div>
+  <div id="bfBox"></div>
 </section>
 </template>
 <template id="tpl-funil">
@@ -291,12 +312,14 @@ dialog h2{font-size:22px;margin-bottom:6px}
 </div>
 <fieldset class="f"><legend>Projetos contratados</legend><div class="checks" id="projChecks"></div><label class="f" id="projOutroL" style="margin-top:6px">Qual outro projeto?<input name="projOutro"></label></fieldset>
 <label class="f">Observações<textarea name="obs" rows="3"></textarea></label>
-<div class="dact"><button type="button" class="btn dan" id="dCliDel">Excluir</button><button type="button" class="btn" value="x" id="dCliX">Cancelar</button><button class="btn pri" value="ok">Salvar</button></div>
+<div class="dact"><button type="button" class="btn dan" id="dCliDel">Excluir</button><button type="button" class="btn" id="dCliBf" hidden>Briefings</button><button type="button" class="btn" value="x" id="dCliX">Cancelar</button><button class="btn pri" value="ok">Salvar</button></div>
 </form></dialog>
 <dialog id="dSmall"><form method="dialog" id="fSmall"><h2 id="dSmT"></h2><div class="f2" id="dSmB"></div><div class="dact"><button type="button" class="btn" id="dSmX">Cancelar</button><button class="btn pri">Salvar</button></div></form></dialog>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="briefing-modelos.js"></script>
+<script src="briefings-crm.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
 {
@@ -483,14 +506,17 @@ function rCap(){const tk=S.config.formToken,box=$("#capBox");if(!box)return;
  if(!location.protocol.startsWith("http")){box.innerHTML='<p style="margin:0">O link de captação aparece com o CRM aberto pela Vercel.</p>';return}
  const u=location.origin+location.pathname.replace(/[^/]*$/,"")+"orcamento.html?f="+tk;
  box.innerHTML='<p style="margin:0 0 8px">Coloque este link na bio do Instagram, no site da Wexford, no WhatsApp Business e nos anúncios.</p><input readonly id="capUrl" value="'+esc(u)+'" style="width:100%;font-size:13px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--solid);color:var(--ink)"><div class="dact" style="justify-content:flex-start"><button class="btn" id="capCopiar">Copiar link</button><a class="btn" target="_blank" rel="noopener" href="'+esc(u)+'">Ver a página</a></div>'}
-function abrirLead(id){const x=id?S.leads[id]:{temp:"quente",status:"novo",interesse:[]};small(id?"Editar lead":"Novo lead",'<label class="f">Nome<input name="nome" value="'+esc(x.nome||"")+'"></label><label class="f">Empresa<input name="empresa" value="'+esc(x.empresa||"")+'"></label><label class="f">WhatsApp<input name="whats" inputmode="tel" value="'+esc(x.whats||"")+'"></label><label class="f">E-mail<input name="email" type="email" value="'+esc(x.email||"")+'"></label><label class="f">Cidade<input name="cidade" value="'+esc(x.cidade||"")+'"></label><label class="f">Origem<input name="origem" value="'+esc(x.origem||"Radar")+'"></label><label class="f">Link da publicação (opcional)<input name="link" placeholder="https://…" value="'+esc(x.link||"")+'"></label><label class="f">Temperatura<select name="temp">'+TEMP.map(t=>'<option value="'+t[0]+'"'+(t[0]===x.temp?" selected":"")+">"+t[1]+"</option>").join("")+'</select></label><fieldset class="f" style="grid-column:1/-1"><legend>Interesse</legend><div class="checks">'+INTS.map(i=>'<label><input type="checkbox" name="int" value="'+i+'"'+((x.interesse||[]).includes(i)?" checked":"")+">"+i+"</label>").join("")+'</div></fieldset><label class="f" style="grid-column:1/-1">Anotações<textarea name="mensagem" rows="3">'+esc(x.mensagem||"")+"</textarea></label>"+(id?'<button type="button" class="btn dan" id="ldDel" style="grid-column:1/-1">Excluir lead</button>':""),f=>{const t=ymd(now()),o={...(id?S.leads[id]:{id:"ld"+uid(),criado:t,status:"novo"}),nome:f.nome.value.trim(),empresa:f.empresa.value.trim(),whats:f.whats.value.trim(),email:f.email.value.trim(),cidade:f.cidade.value.trim(),origem:f.origem.value.trim()||"Manual",link:f.link.value.trim(),temp:f.temp.value,interesse:[...f.querySelectorAll("input[name=int]:checked")].map(i=>i.value),mensagem:f.mensagem.value.trim(),atualizado:t};if(!o.nome&&!o.empresa)return;save("leads",o)});
+function abrirLead(id){const x=id?S.leads[id]:{temp:"quente",status:"novo",interesse:[]};small(id?"Editar lead":"Novo lead",'<label class="f">Nome<input name="nome" value="'+esc(x.nome||"")+'"></label><label class="f">Empresa<input name="empresa" value="'+esc(x.empresa||"")+'"></label><label class="f">WhatsApp<input name="whats" inputmode="tel" value="'+esc(x.whats||"")+'"></label><label class="f">E-mail<input name="email" type="email" value="'+esc(x.email||"")+'"></label><label class="f">Cidade<input name="cidade" value="'+esc(x.cidade||"")+'"></label><label class="f">Origem<input name="origem" value="'+esc(x.origem||"Radar")+'"></label><label class="f">Link da publicação (opcional)<input name="link" placeholder="https://…" value="'+esc(x.link||"")+'"></label><label class="f">Temperatura<select name="temp">'+TEMP.map(t=>'<option value="'+t[0]+'"'+(t[0]===x.temp?" selected":"")+">"+t[1]+"</option>").join("")+'</select></label><fieldset class="f" style="grid-column:1/-1"><legend>Interesse</legend><div class="checks">'+INTS.map(i=>'<label><input type="checkbox" name="int" value="'+i+'"'+((x.interesse||[]).includes(i)?" checked":"")+">"+i+"</label>").join("")+'</div></fieldset><label class="f" style="grid-column:1/-1">Anotações<textarea name="mensagem" rows="3">'+esc(x.mensagem||"")+"</textarea></label>"+(id&&window.WXBF?'<button type="button" class="btn" id="ldBf" style="grid-column:1/-1">Criar briefing para este lead</button>':"")+(id?'<button type="button" class="btn dan" id="ldDel" style="grid-column:1/-1">Excluir lead</button>':""),f=>{const t=ymd(now()),o={...(id?S.leads[id]:{id:"ld"+uid(),criado:t,status:"novo"}),nome:f.nome.value.trim(),empresa:f.empresa.value.trim(),whats:f.whats.value.trim(),email:f.email.value.trim(),cidade:f.cidade.value.trim(),origem:f.origem.value.trim()||"Manual",link:f.link.value.trim(),temp:f.temp.value,interesse:[...f.querySelectorAll("input[name=int]:checked")].map(i=>i.value),mensagem:f.mensagem.value.trim(),atualizado:t};if(!o.nome&&!o.empresa)return;save("leads",o)});
+ const bb=$("#ldBf");if(bb)bb.onclick=()=>{$("#dSmall").close();setTimeout(()=>WXBF.novo({lead:id}),60)};
  const d=$("#ldDel");if(d)d.onclick=()=>{if(d.dataset.sure){del("leads",id);$("#dSmall").close()}else{d.dataset.sure="1";d.textContent="Confirmar exclusão"}}}
 function converterLead(id){const x=S.leads[id];if(!x)return;const t=ymd(now()),mp={Site:"site",Chatbot:"chatbot",CRM:"crm",Branding:"branding","Redes sociais":"redes"};
  const c={id:uid(),empresa:x.empresa||x.nome,contato:x.nome||"",whats:x.whats||"",email:x.email||"",cidade:x.cidade||"",etapa:"qualificado",origem:"Lead: "+(x.origem||""),valor:0,mensal:0,projetos:(x.interesse||[]).map(i=>mp[i]).filter(Boolean),obs:x.mensagem||"",criado:t,atualizado:t,ultimoContato:t};
- save("clientes",c);save("leads",{...x,status:"convertido",clienteId:c.id,atualizado:t});location.hash="funil"}
+ save("clientes",c);save("leads",{...x,status:"convertido",clienteId:c.id,atualizado:t});if(window.WXBF)WXBF.leadConvertido(id,c.id);location.hash="funil"}
 function badgeLeads(){const n=Object.values(S.leads).filter(x=>x.temp==="quente"&&x.status==="novo").length,b=$("#navLeads");if(b){b.hidden=!n;b.textContent=n}}
 
 const VIEWS={visao:rVisao,leads:rLeads,clientes:rClientes,funil:rFunil,sites:rSites,contratos:rContratos,prospectar:rProsp};
+if(window.WXBF)VIEWS.briefings=()=>{WXBF.ligarTela();WXBF.render()};
+window.WXCRM={S,small,ymd,now,waLink,brl,sb:()=>sb,live:()=>live,userId:()=>userId};
 let built={};
 function view(){let v=(location.hash||"#visao").slice(1);if(!VIEWS[v])v="visao";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
@@ -500,7 +526,7 @@ function render(){badgeLeads();note();if(!$("#splash").hidden)spSub();const v=(l
 
 const ETsel=()=>ET.map(e=>'<option value="'+e[0]+'">'+e[1]+"</option>").join("");
 let editId=null;
-function abrirCli(id,et){editId=id||null;const f=$("#fCli"),c=id?S.clientes[id]:{etapa:et||"fila"};f.etapa.innerHTML=ETsel();$("#dCliT").textContent=id?"Editar cliente":"Novo cliente";$("#dCliDel").hidden=!id;
+function abrirCli(id,et){editId=id||null;const f=$("#fCli"),c=id?S.clientes[id]:{etapa:et||"fila"};f.etapa.innerHTML=ETsel();$("#dCliT").textContent=id?"Editar cliente":"Novo cliente";$("#dCliDel").hidden=!id;$("#dCliBf").hidden=!id||!window.WXBF;if(id&&window.WXBF){const n=WXBF.contarCliente(id);$("#dCliBf").textContent="Briefings"+(n?" ("+n+")":"")}
  ["empresa","contato","doc","whats","email","nicho","cidade","site","insta","etapa","origem","valor","mensal","venceDia","dominio","domVence","hospVence","obs","projOutro","forma","parcelas","vParcela","parc1","pagas"].forEach(k=>{f[k].value=c[k]??""});if(!c.forma)f.forma.value="À vista";f.vParcela.dataset.manual=c.vParcela?"1":"";
  $("#projChecks").innerHTML=PROJ.map(([k,n])=>'<label><input type="checkbox" name="proj" value="'+k+'"'+((c.projetos||[]).includes(k)?" checked":"")+">"+n+"</label>").join("");
  $("#projOutroL").hidden=!(c.projetos||[]).includes("outros");f.doc.setCustomValidity("");f.contato.setCustomValidity("");$("#dCli").showModal()}
@@ -514,6 +540,7 @@ $("#fCli").addEventListener("submit",e=>{if(e.submitter&&e.submitter.value!=="ok
  o.projetos=[...f.querySelectorAll("input[name=proj]:checked")].map(x=>x.value);if(!o.projetos.includes("outros"))o.projOutro="";o.valor=num(f.valor.value);o.mensal=num(f.mensal.value);
  if(o.site&&!/^https?:\/\//i.test(o.site))o.site="https://"+o.site;o.atualizado=ymd(now());if(ant!==o.etapa)o.ultimoContato=o.atualizado;if(o.etapa==="ganho"&&!o.ganhoEm)o.ganhoEm=ymd(now());if(o.etapa!=="ganho")o.ganhoEm="";save("clientes",o)});
 $("#dCliX").onclick=()=>$("#dCli").close();
+$("#dCliBf").onclick=()=>{const id=editId;$("#dCli").close();if(id&&window.WXBF)WXBF.doCliente(id)};
 $("#fCli").addEventListener("input",e=>{const f=$("#fCli");if(e.target.name==="vParcela")f.vParcela.dataset.manual=f.vParcela.value?"1":"";if((e.target.name==="valor"||e.target.name==="parcelas")&&!f.vParcela.dataset.manual){const n=parseInt(f.parcelas.value)||1;f.vParcela.value=num(f.valor.value)?(num(f.valor.value)/n).toFixed(2).replace(".",","):""}if(e.target.name==="parcelas"&&parseInt(f.parcelas.value)>1&&f.forma.value==="À vista")f.forma.value="Pix parcelado";if(e.target.name==="doc"||e.target.name==="contato")e.target.setCustomValidity("")});
 $("#dCliDel").onclick=()=>{if(editId&&$("#dCliDel").dataset.sure){del("clientes",editId);$("#dCli").close();$("#dCliDel").dataset.sure="";$("#dCliDel").textContent="Excluir"}else{$("#dCliDel").dataset.sure="1";$("#dCliDel").textContent="Confirmar exclusão"}};
 $("#dCli").addEventListener("close",()=>{$("#dCliDel").dataset.sure="";$("#dCliDel").textContent="Excluir"});
@@ -577,7 +604,7 @@ async function carregar(){$("#savestate").textContent="Carregando…";try{
  const er=[c,d,k,g].find(x=>x.error);if(er)throw er.error;
  const map=r=>{const o={};(r.data||[]).forEach(x=>{if(x.dados&&x.dados.id)o[x.dados.id]={...x.dados}});return o};
  S.clientes=map(c);S.despesas=map(d);S.contratos=map(k);S.leads=l.error?{}:map(l);S.config={meta:5000,...((g.data&&g.data.dados)||{})};
- live=true;db=true;$("#savestate").textContent="Tudo salvo";render()}catch(e){console.error("carregar",e);db=false;live=false;render();$("#savestate").textContent="Erro ao carregar"}}
+ live=true;db=true;$("#savestate").textContent="Tudo salvo";render();if(window.WXBF)WXBF.carregar()}catch(e){console.error("carregar",e);db=false;live=false;render();$("#savestate").textContent="Erro ao carregar"}}
 function telaLogin(on,modo){$("#login").hidden=!on;if(!on)return;$("#splash").hidden=true;modo=modo||"lg";["lg","rc","ns"].forEach(m=>$("#"+m+"Form").hidden=m!==modo);setTimeout(()=>{const i=$("#"+modo+"Form input");if(i)i.focus()},50)}
 let recuperando=false;
 $("#lgEsqueci").onclick=()=>{$("#rcEmail").value=$("#lgEmail").value;$("#rcMsg").textContent="";telaLogin(true,"rc")};

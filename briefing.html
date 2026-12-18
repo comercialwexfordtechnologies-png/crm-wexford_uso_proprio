@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Briefing · Wexford Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Página pública do cliente: clara e legível, com a marca Wexford no topo. */
+:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#0f1c36;--mute:#4b5a78;--line:#cfd8e8;--acc:#1660e6;--acc2:#e7efff;--dark:#060b17;--ok:#0b7a4b;--okbg:#e3f6ec;--bad:#b3261e;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4dc}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Exo 2",Inter,sans-serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ee8712;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{background:var(--dark);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5}
+.top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.top .lg{width:38px;height:38px;border-radius:10px;background:#000 url(/emblema.webp) center/cover;flex:none}
+.top b{font:800 16px "Exo 2",sans-serif;letter-spacing:.04em}.top small{display:block;color:#7fd8ff;font-size:12px}
+.top .st{margin-left:auto;font-size:13px;color:#c9d6ee;text-align:right}
+.top .st button{background:#fff;color:var(--bad);border:0;border-radius:8px;padding:6px 10px;font-weight:700;min-height:36px;cursor:pointer}
+.prog{height:6px;background:#1b2742}.prog i{display:block;height:100%;background:linear-gradient(90deg,#1e7bff,#33d6ff);width:0;transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:20px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(26px,6vw,36px);margin:6px 0 10px}h2{font-size:22px;margin:0 0 6px}
+.mute{color:var(--mute)}
+.q{margin:0 0 22px;border:0;padding:0}.q:last-child{margin-bottom:0}
+.q>legend,.q>label>span.l,.q .l{display:block;font-weight:700;font-size:17px;margin:0 0 4px;padding:0}
+.q .aj{font-size:15px;color:var(--mute);margin:0 0 8px}
+.q .req{color:var(--bad);font-weight:700}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:11px 12px;min-height:48px;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:2px solid var(--acc2)}
+[aria-invalid=true]{border-color:var(--bad)!important;background:var(--badbg)!important}
+.err{color:var(--bad);font-size:15px;font-weight:600;margin-top:6px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer;background:#fff;font-weight:500}
+.op input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
+.op:has(input:checked){border-color:var(--acc);background:var(--acc2)}
+.op.ori{border-style:dashed}
+.sub{display:grid;gap:10px;margin-top:10px}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafcff}
+.item h4{margin:0 0 8px;font-size:16px}
+.mini{font-size:14px;color:var(--mute);font-weight:600;display:grid;gap:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:700;cursor:pointer;background:var(--acc2);color:#1a3d99;text-decoration:none}
+.btn.pri{background:var(--acc);color:#fff}.btn.big{width:100%;font:800 18px "Exo 2",sans-serif;min-height:56px}
+.btn.lnk{background:none;color:var(--acc);padding:6px 8px;min-height:44px;text-decoration:underline}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .in .grow{flex:1}
+.aviso{border-radius:12px;padding:12px 14px;font-size:15px;margin:10px 0}
+.aviso.info{background:var(--acc2);color:#1a3d99}.aviso.warn{background:var(--warnbg);color:var(--warn)}.aviso.bad{background:var(--badbg);color:var(--bad)}.aviso.ok{background:var(--okbg);color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--acc2);color:#1a3d99;border-radius:99px;padding:4px 10px;font-size:14px}
+.sabemos dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:0}
+.sabemos dt{font-weight:600}.sabemos dd{margin:0 0 6px;grid-column:1;color:var(--mute);white-space:pre-wrap;word-break:break-word}
+.sabemos dt{grid-column:1}.sabemos .ed{grid-column:2;grid-row:span 2;align-self:center}
+.rev h3{font-size:18px;margin:0}.rev .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rev dl{margin:0}.rev dt{font-weight:600;font-size:15px;margin-top:8px}.rev dd{margin:0;color:var(--mute);white-space:pre-wrap;word-break:break-word}
+/* Galeria: uma célula do mosaico 3x3 por cartão */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px;margin:10px 0}
+.gc{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.gc.on1{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}.gc.on2{border-color:#7a8fd6}
+.foto{display:block;width:100%;aspect-ratio:1;border:0;padding:0;background:#ddd url(/estilos.webp) 0 0/300% 300% no-repeat;cursor:zoom-in}
+.gc .tx{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}.gc .tx b{font-size:17px}.gc .tx p{margin:0;font-size:15px;color:var(--mute);flex:1}
+.gc button.pick[aria-pressed=true]{background:var(--acc);color:#fff}
+dialog{border:0;border-radius:18px;padding:0;width:min(94vw,520px);max-height:94dvh;overflow:auto}
+dialog::backdrop{background:rgba(6,11,23,.8)}
+dialog .tx{padding:16px}
+.modal-tx{padding:20px}
+.pg-list{display:grid;gap:8px;margin-top:10px}
+.pg{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fafcff}
+.pg .ord{display:flex;gap:4px}.pg .ord button{width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer}
+.pg input[type=text]{grid-column:1/-1}
+.cor{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cor input[type=color]{width:48px;height:48px;border:1px solid var(--line);border-radius:10px;padding:2px;background:#fff}
+.cor input[type=text]{width:130px}
+.fim{text-align:center;padding:40px 20px}.fim .ic{font-size:54px}
+@media (max-width:420px){main{padding:14px 12px 120px}.card{padding:16px}.nav .in .btn{padding:12px 12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="lg" role="img" aria-label="Wexford Technologies"></div><div><b>WEXFORD</b><small>Technologies</small></div><div class="st" id="st" aria-live="polite"></div></div></header>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<main id="app" tabindex="-1"><div class="card"><p class="mute">Carregando seu briefing…</p></div></main>
+<nav class="nav" id="nav" hidden aria-label="Navegação do briefing"><div class="in">
+  <button class="btn" id="bVoltar" type="button">Voltar</button>
+  <span class="grow mute" id="passo" style="font-size:14px;text-align:center"></span>
+  <button class="btn" id="bSalvar" type="button">Salvar para depois</button>
+  <button class="btn pri" id="bAvancar" type="button">Avançar</button>
+</div></nav>
+<dialog id="dZoom" aria-labelledby="dZoomT"><div class="foto" id="dZoomF" role="img" style="cursor:default"></div><div class="tx"><h3 id="dZoomT"></h3><p class="mute" id="dZoomP"></p><p class="mute" style="font-size:14px">Exemplo de estilo, sem compromisso com um layout pronto. A marca da imagem é fictícia.</p><button class="btn pri" type="button" id="dZoomX">Fechar</button></div></dialog>
+<dialog id="dConf" aria-labelledby="dConfT"><div class="modal-tx"><h3 id="dConfT">Confirme</h3><div id="dConfB" class="mute"></div><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" id="dConfS" type="button">Continuar</button><button class="btn" id="dConfN" type="button">Cancelar</button></div></div></dialog>
+<script src="/config.js"></script>
+<script src="/briefing-modelos.js"></script>
+<script>
+(function(){
+"use strict";
+const C=window.WX_CONFIG||{},B=window.WX_BRIEFING;
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ORI_TXT="Preciso de orientação";
+let P=null,sessao=null,R={},versao=1,steps=[],cur=-1,modo="boas",dirty=false,saving=false,timer=null,falhou=false,conflito=null,bc=null;
+
+// ---------- Chamadas ao servidor (somente funções públicas, com a chave publishable) ----------
+let PREVIA=false;
+async function rpc(fn,body){
+  if(PREVIA){if(fn==="crm_briefing_salvar")return{ok:true,versao:body.p_versao+1};if(fn==="crm_briefing_enviar")return{ok:true,previa:true};return{erro:"sessao_invalida"}}
+  const r=await fetch(C.supabaseUrl+"/rest/v1/rpc/"+fn,{method:"POST",cache:"no-store",referrerPolicy:"no-referrer",headers:{"Content-Type":"application/json",apikey:C.supabaseKey,Authorization:"Bearer "+C.supabaseKey},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error("http "+r.status);return r.json();
+}
+const ssGet=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},ssSet=(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}};
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const dKey=()=>"wxbf-d-"+P.briefing.id+"-"+P.briefing.escopo;
+
+// ---------- Início: troca o token por sessão e limpa a URL ----------
+function tokenDaUrl(){const m=location.pathname.match(/\/briefing\/([0-9a-f]{64})\/?$/i);if(m)return m[1].toLowerCase();const h=new URLSearchParams(location.hash.slice(1)).get("t")||new URLSearchParams(location.search).get("t");return h&&/^[0-9a-f]{64}$/i.test(h)?h.toLowerCase():null}
+const ERR={link_invalido:["Link inválido","Confira se você abriu o link completo que recebeu. Se continuar, peça um novo link para a Wexford."],link_vencido:["Este link venceu","Peça um novo link para a Wexford. Suas respostas salvas continuam guardadas."],link_revogado:["Este link não vale mais","Ele foi substituído ou cancelado. Peça o link atual para a Wexford."],ja_enviado:["Briefing já enviado","Recebemos suas respostas. Vamos analisar e entrar em contato sobre os próximos passos."],muitas_tentativas:["Muitas tentativas","Aguarde alguns minutos e tente de novo."],sessao_invalida:["Abra o link novamente","Por segurança, abra de novo o link que você recebeu para continuar de onde parou."],rede:["Sem conexão","Não conseguimos falar com o servidor. Confira sua internet e tente novamente."],config:["Página não configurada","Fale com a Wexford."]};
+function erro(k){const e=ERR[k]||ERR.link_invalido;$("#nav").hidden=true;app.innerHTML='<div class="card fim"><div class="ic" aria-hidden="true">'+(k==="ja_enviado"?"✅":"🔒")+'</div><h1>'+esc(e[0])+'</h1><p class="mute">'+esc(e[1])+'</p>'+(k==="rede"?'<button class="btn pri" onclick="location.reload()">Tentar novamente</button>':"")+'</div>';status("")}
+async function iniciar(){
+  if(new URLSearchParams(location.search).get("previa")==="1"){
+    const p=lsGet("wxbf-previa");if(!p)return erro("link_invalido");PREVIA=true;P=p;R=JSON.parse(JSON.stringify(p.briefing.respostas||{}));versao=1;
+    document.body.insertAdjacentHTML("afterbegin",'<div style="background:#ffc35a;color:#3a2600;text-align:center;font-weight:700;padding:8px;font-size:15px">Prévia interna: é exatamente o que o cliente verá. Nada é salvo nem enviado.</div>');
+    montarPassos();modo="boas";render(null);return;
+  }
+  if(!C.supabaseUrl||!C.supabaseKey)return erro("config");
+  const tk=tokenDaUrl();
+  if(tk){history.replaceState(null,"","/briefing");} // tira o token da barra de endereço e do histórico
+  let r;
+  try{
+    if(tk){r=await rpc("crm_briefing_abrir",{p_token:tk});if(r.sessao){sessao=r.sessao;ssSet("wxbf-s",sessao)}}
+    else{sessao=ssGet("wxbf-s");if(!sessao)return erro("sessao_invalida");r=await rpc("crm_briefing_carregar",{p_sessao:sessao})}
+  }catch(e){return erro("rede")}
+  if(!r||r.erro){if(r&&r.erro==="sessao_invalida")ssSet("wxbf-s",null);return erro(r?r.erro:"link_invalido")}
+  P=r;R=JSON.parse(JSON.stringify(P.briefing.respostas||{}));versao=P.briefing.versao;
+  // rascunho local que não chegou ao servidor (internet caiu)
+  const d=lsGet(dKey());
+  if(d&&d.R&&JSON.stringify(d.R)!==JSON.stringify(R)){
+    if(d.versao===versao){R=d.R;dirty=true}
+    else conflito={servidor:P.briefing.respostas,versao};
+  }
+  try{bc=new BroadcastChannel("wxbf-"+P.briefing.id);bc.onmessage=ev=>{if(ev.data&&ev.data.t==="salvo"&&ev.data.v>versao){conflito={versao:ev.data.v,outraAba:true};render()}}}catch(e){}
+  montarPassos();
+  const ini=P.briefing.etapa&&steps.findIndex(s=>s.key===P.briefing.etapa);
+  cur=-1;modo="boas";render(ini>=0?ini:null);
+  if(dirty)agendar(300);
+}
+
+// ---------- Passos: seções visíveis, até 5 perguntas por tela ----------
+function modeloVisivel(){
+  const m=P.modelo.estrutura,esc_=P.briefing.escopo==="complemento";
+  if(esc_){const cs=new Set(P.briefing.campos||[]);const ps=[];m.secoes.forEach(s=>s.perguntas.forEach(q=>{if(cs.has(q.id))ps.push(q)}));return[{id:"complemento",titulo:"Complementar informações",perguntas:ps}]}
+  return B.visiveis(m,R);
+}
+function montarPassos(){
+  steps=[];modeloVisivel().forEach(s=>{const n=Math.ceil(s.perguntas.length/5)||1;for(let i=0;i<n;i++)steps.push({key:s.id+(i?"-"+(i+1):""),sec:s,titulo:s.titulo+(n>1?" ("+(i+1)+" de "+n+")":""),perguntas:s.perguntas.slice(i*5,i*5+5)})});
+}
+const visiveisIds=()=>new Set(modeloVisivel().flatMap(s=>s.perguntas.map(q=>q.id)));
+
+// ---------- Utilidades de valor ----------
+const vazio=B.vazio,rot=B.rot,texto=B.texto,pgNome=B.pgNome;
+
+// ---------- Renderização ----------
+function status(t,tipo){const s=$("#st");if(tipo==="erro")s.innerHTML=esc(t)+' <button type="button" id="bRetry">Tentar novamente</button>';else s.textContent=t;const b=$("#bRetry");if(b)b.onclick=()=>salvar()}
+function prog(){const tot=steps.length+1;const p=modo==="boas"?0:modo==="rev"?100*steps.length/tot:100*(cur)/tot;$("#prog").style.width=(modo==="fim"?100:p)+"%";$("#passo").textContent=modo==="passo"?"Etapa "+(cur+1)+" de "+(steps.length+1):modo==="rev"?"Revisão final":""}
+function render(retomar){
+  prog();$("#nav").hidden=modo!=="passo"&&modo!=="rev";
+  const cf=conflito?'<div class="aviso warn" role="alert"><b>'+(conflito.outraAba?"Este briefing foi salvo em outra aba ou aparelho.":"Há uma versão mais nova destas respostas no servidor.")+'</b> Escolha o que fazer para não perder nada:<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" id="cfLoad">Usar a versão mais recente</button><button class="btn" type="button" id="cfMine">Manter as respostas desta tela</button></div></div>':"";
+  if(modo==="boas")return boas(retomar,cf);
+  if(modo==="rev")return revisao(cf);
+  const s=steps[cur];
+  app.innerHTML=cf+'<div class="card"><div class="eyebrow">Etapa '+(cur+1)+" de "+(steps.length+1)+'</div><h2 id="h">'+esc(s.titulo)+"</h2>"+(s.sec.descricao?'<p class="mute">'+esc(s.sec.descricao)+"</p>":"")+(P.briefing.escopo==="complemento"&&P.briefing.comentario?'<div class="aviso info"><b>Mensagem da Wexford:</b> '+esc(P.briefing.comentario)+"</div>":"")+'<form id="f" novalidate>'+s.perguntas.map(campo).join("")+"</form></div>";
+  $("#bVoltar").disabled=false;$("#bAvancar").textContent=cur===steps.length-1?"Revisar":"Avançar";
+  ligar();bindConf();
+  const h=$("#h");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0);
+}
+function bindConf(){const a=$("#cfLoad"),b=$("#cfMine");if(a)a.onclick=async()=>{try{const r=await rpc("crm_briefing_carregar",{p_sessao:sessao});if(r.erro)return erro(r.erro);P=r;R=r.briefing.respostas||{};versao=r.briefing.versao;conflito=null;dirty=false;lsSet(dKey(),null);montarPassos();if(cur>=steps.length)cur=steps.length-1;render();status("Versão mais recente carregada")}catch(e){status("Não foi possível carregar. Tentar novamente","erro")}};if(b)b.onclick=async()=>{try{const r=await rpc("crm_briefing_carregar",{p_sessao:sessao});if(r.erro)return erro(r.erro);versao=r.briefing.versao;conflito=null;dirty=true;render();salvar()}catch(e){status("Não foi possível salvar. Tentar novamente","erro")}}}
+function boas(retomar,cf){
+  const b=P.briefing,nome=(R.responsavel_nome||"").split(" ")[0],emp=R.empresa_nome,comp=b.escopo==="complemento";
+  const etapas=steps.map(s=>s.sec.titulo).filter((x,i,a)=>a.indexOf(x)===i);
+  const comeco=b.status==="em_preenchimento"||b.status==="complementacao"&&b.versao>1||Object.keys(b.respostas||{}).some(k=>!vazio(b.respostas[k]))&&b.progresso>0;
+  let sab="";
+  if(b.fase==="tecnico"&&!comp){const itens=[];modeloVisivel().forEach(s=>s.perguntas.forEach(q=>{const t=texto(q,R[q.id]);if(t&&q.tipo!=="aceite")itens.push([q,t])}));
+    if(itens.length)sab='<div class="card sabemos"><h2>Veja o que já sabemos</h2><p class="mute">Confira e ajuste se algo mudou. Depois, só pediremos o que falta.</p><dl>'+itens.slice(0,14).map(([q,t])=>"<dt>"+esc(q.rotulo)+'</dt><dd>'+esc(t)+'</dd><button class="btn lnk ed" type="button" data-q="'+esc(q.id)+'">Editar</button>').join("")+"</dl></div>"}
+  app.innerHTML=cf+'<div class="card"><div class="eyebrow">'+esc(P.modelo.nome)+'</div><h1>'+(nome?"Olá, "+esc(nome)+"!":"Olá!")+'</h1><p>'+(comp?"Precisamos de mais alguns detalhes"+(emp?" sobre o site da <b>"+esc(emp)+"</b>":"")+". São só os pontos abaixo.":(P.modelo.estrutura.boasvindas?esc(P.modelo.estrutura.boasvindas):"")+(emp?" Projeto: <b>"+esc(b.projeto||"Site")+" · "+esc(emp)+"</b>.":""))+'</p>'+(comp&&b.comentario?'<div class="aviso info"><b>Mensagem da Wexford:</b> '+esc(b.comentario)+"</div>":"")+'<p class="mute" style="font-size:15px">Finalidade: planejar o seu projeto com a Wexford Technologies. Suas respostas são salvas automaticamente e você pode continuar depois, em qualquer aparelho, pelo mesmo link.</p><div class="chips" aria-label="Etapas">'+etapas.map(e=>"<span>"+esc(e)+"</span>").join("")+'</div><p style="margin-top:18px"><button class="btn pri big" type="button" id="bIni">'+(comeco||retomar!=null?"Continuar de onde parei":"Começar meu briefing")+'</button></p></div>'+sab;
+  $("#bIni").onclick=()=>{modo="passo";cur=retomar!=null&&retomar>=0?retomar:0;render()};
+  app.querySelectorAll("[data-q]").forEach(x=>x.onclick=()=>irPara(x.dataset.q));bindConf();
+}
+function irPara(qid){const i=steps.findIndex(s=>s.perguntas.some(q=>q.id===qid));if(i<0)return;modo="passo";cur=i;render();setTimeout(()=>{const el=document.querySelector('[data-campo="'+qid+'"]');if(el){el.scrollIntoView({block:"center"});const f=el.querySelector("input,textarea,select,button");if(f)f.focus()}},30)}
+
+// HTML de cada pergunta
+function campo(q){
+  const v=R[q.id],id="q_"+q.id,req=q.obrigatorio?' <span class="req" aria-hidden="true">*</span><span class="sr" style="position:absolute;left:-9999px">(obrigatório)</span>':"";
+  const aj=(q.ajuda?'<p class="aj">'+esc(q.ajuda)+"</p>":"")+(q.exemplo&&!["texto","textarea"].includes(q.tipo)?'<p class="aj">'+esc(q.exemplo)+"</p>":"");
+  const err='<div class="err" id="'+id+'_e" hidden></div>';
+  const wrapF=(inner)=>'<fieldset class="q" data-campo="'+esc(q.id)+'" aria-describedby="'+id+'_e"><legend>'+esc(q.rotulo)+req+"</legend>"+aj+inner+err+"</fieldset>";
+  const ori=(name,type,checked)=>q.orientacao?'<label class="op ori"><input type="'+type+'" name="'+name+'" value="orientacao"'+(checked?" checked":"")+'> '+ORI_TXT+"</label>":"";
+  switch(q.tipo){
+    case"texto":case"link":case"data":{const t=q.tipo==="link"?"url":q.tipo==="data"?"date":"text";return'<div class="q" data-campo="'+esc(q.id)+'"><label for="'+id+'" class="l">'+esc(q.rotulo)+req+"</label>"+aj+'<input type="'+t+'" id="'+id+'" data-k="'+esc(q.id)+'" value="'+esc(v||"")+'"'+(q.max?' maxlength="'+q.max+'"':"")+(q.exemplo?' placeholder="'+esc(q.exemplo)+'"':q.tipo==="link"?' placeholder="https://"':"")+(q.campo?' aria-label="'+esc(q.campo)+'"':"")+' aria-describedby="'+id+'_e"'+(q.obrigatorio?" required":"")+">"+err+"</div>"}
+    case"textarea":return'<div class="q" data-campo="'+esc(q.id)+'"><label for="'+id+'" class="l">'+esc(q.rotulo)+req+"</label>"+aj+'<textarea id="'+id+'" data-k="'+esc(q.id)+'"'+(q.max?' maxlength="'+q.max+'"':"")+(q.exemplo?' placeholder="'+esc(q.exemplo)+'"':"")+' aria-describedby="'+id+'_e"'+(q.obrigatorio?" required":"")+">"+esc(v||"")+"</textarea>"+err+"</div>";
+    case"opcoes":return wrapF('<div class="ops" role="radiogroup">'+q.opcoes.map(o=>'<label class="op"><input type="radio" name="'+id+'" data-k="'+esc(q.id)+'" value="'+esc(o[0])+'"'+(v===o[0]?" checked":"")+"> "+esc(o[1])+"</label>").join("")+ori(id,"radio",v==="orientacao").replace("<input",'<input data-k="'+esc(q.id)+'"')+"</div>");
+    case"multi":{const a=v||[];return wrapF('<div class="ops">'+q.opcoes.map(o=>'<label class="op"><input type="checkbox" data-m="'+esc(q.id)+'" value="'+esc(o[0])+'"'+(a.includes(o[0])?" checked":"")+"> "+esc(o[1])+"</label>").join("")+ori(id,"checkbox",a.includes("orientacao")).replace("<input",'<input data-m="'+esc(q.id)+'"')+"</div>")}
+    case"contato":{const c=v||{};return wrapF('<div class="ops" role="radiogroup" aria-label="Contato preferido">'+[["whatsapp","WhatsApp"],["email","E-mail"],["ligacao","Ligação"]].map(o=>'<label class="op"><input type="radio" name="'+id+'_p" data-o="'+esc(q.id)+'" data-f="preferido" value="'+o[0]+'"'+(c.preferido===o[0]?" checked":"")+"> "+o[1]+"</label>").join("")+'</div><div class="row" style="margin-top:10px"><label class="mini">WhatsApp ou telefone<input type="tel" inputmode="tel" autocomplete="tel" data-o="'+esc(q.id)+'" data-f="whats" value="'+esc(c.whats||"")+'" maxlength="30" placeholder="(11) 90000-0000"></label><label class="mini">E-mail<input type="email" autocomplete="email" data-o="'+esc(q.id)+'" data-f="email" value="'+esc(c.email||"")+'" maxlength="120" placeholder="voce@empresa.com.br"></label></div>')}
+    case"links":{const a=(v&&v.length?v:[{}]).slice(0,q.max||5);return wrapF('<div class="sub" data-links="'+esc(q.id)+'">'+a.map((x,i)=>'<div class="item"><label class="mini">Endereço '+(a.length>1?i+1:"")+'<input type="url" data-l="'+i+'" data-lf="url" value="'+esc(x.url||"")+'" placeholder="https://"></label>'+(q.comentario?'<label class="mini">'+esc(q.comentario)+'<input type="text" data-l="'+i+'" data-lf="obs" value="'+esc(x.obs||"")+'" maxlength="300"></label>':"")+"</div>").join("")+(a.length<(q.max||5)?'<button class="btn" type="button" data-addl="'+esc(q.id)+'">+ Adicionar outro site</button>':"")+"</div>")}
+    case"cores":{const c=v||{},lin=(k,lab)=>'<div class="item"><h4>'+lab+'</h4><div class="sub">'+(c[k]||[]).map((h,i)=>'<div class="cor"><input type="color" data-c="'+k+'" data-i="'+i+'" value="'+esc(/^#[0-9a-f]{6}$/i.test(h)?h:"#1660e6")+'" aria-label="Amostra '+(i+1)+'"><input type="text" data-ct="'+k+'" data-i="'+i+'" value="'+esc(h)+'" maxlength="7" aria-label="Código da cor '+(i+1)+'"><button class="btn lnk" type="button" data-cx="'+k+'" data-i="'+i+'">Remover</button></div>').join("")+((c[k]||[]).length<5?'<button class="btn" type="button" data-cadd="'+k+'">+ Adicionar cor</button>':"")+"</div></div>";return wrapF('<div class="row">'+lin("fav","Cores favoritas")+lin("proib","Cores proibidas")+'</div><label class="mini" style="margin-top:10px">Observações sobre cores (opcional)<input type="text" data-c="obs" value="'+esc(c.obs||"")+'" maxlength="300" placeholder="Ex.: usar o azul do logo"></label>')}
+    case"galeria":return galeria(q,v||{});
+    case"paginas":return paginas(q,v||{});
+    case"recursos":return recursos(q,v||{});
+    case"materiais":return materiais(q,v||{});
+    default:return"";
+  }
+}
+function galeria(q,v){
+  const G=B.GALERIA,at=["cores","letras","fotos","organização","sensação","outro"];
+  return'<fieldset class="q" data-campo="'+esc(q.id)+'"><legend>'+esc(q.rotulo)+'</legend><p class="aj">Escolha o favorito primeiro. Se quiser, marque uma segunda opção. Toque na imagem para ampliar. São exemplos de estilo, sem compromisso com um layout pronto: seu site terá um desenho próprio.</p><p class="aj" aria-live="polite" id="galSt">'+(v.recomendacao?"A Wexford vai sugerir um estilo.":[v.principal&&"Principal: "+G.find(g=>g[0]===v.principal)[1],v.secundaria&&"Segunda opção: "+G.find(g=>g[0]===v.secundaria)[1]].filter(Boolean).join(" · ")||"9 estilos para explorar")+'</p><div class="gal">'+G.map(([gid,n,d],i)=>{const k=v.principal===gid?1:v.secundaria===gid?2:0;return'<article class="gc'+(k?" on"+k:"")+'"><button type="button" class="foto" data-zoom="'+i+'" style="background-position:'+(i%3*50)+"% "+Math.floor(i/3)*50+'%" aria-label="Ampliar '+esc(n)+'"></button><div class="tx"><b>'+esc(n)+"</b><p>"+esc(d)+'</p><button type="button" class="btn pick" data-pick="'+gid+'" aria-pressed="'+(k?"true":"false")+'" aria-label="'+(k===1?"Principal":k===2?"Segunda opção":"Escolher")+" · "+esc(n)+'">'+(k===1?"✓ Principal":k===2?"✓ Segunda opção":v.principal&&v.secundaria?"Trocar segunda opção":"Escolher")+"</button></div></article>"}).join("")+'</div><button type="button" class="btn" data-recom aria-pressed="'+(v.recomendacao?"true":"false")+'" style="'+(v.recomendacao?"background:var(--acc);color:#fff":"")+'">Quero uma recomendação da Wexford</button><div style="margin-top:14px"><span class="l" style="font-weight:700;display:block;margin-bottom:6px">O que chamou sua atenção?</span><div class="ops">'+at.map(a=>'<label class="op"><input type="checkbox" data-at value="'+a+'"'+((v.atencao||[]).includes(a)?" checked":"")+"> "+a[0].toUpperCase()+a.slice(1)+"</label>").join("")+'</div><label class="mini" style="margin-top:10px">Comentário (opcional)<textarea data-gc maxlength="600" placeholder="Por exemplo, gostei das cores do primeiro e das letras do segundo.">'+esc(v.comentario||"")+"</textarea></label></div></fieldset>";
+}
+function paginas(q,v){
+  const sel=v.sel||[],land=(R.tipo_site==="landing"),nm=land?"seção":"página";
+  return'<fieldset class="q" data-campo="'+esc(q.id)+'"><legend>'+(land?"Quais seções a sua página deve ter?":esc(q.rotulo))+'</legend><p class="aj">'+(land?"Numa landing page, tudo fica em uma página só, dividida em seções. ":"")+esc(q.ajuda||"")+'</p><div class="ops">'+q.opcoes.map(o=>'<label class="op"><input type="checkbox" data-pg value="'+esc(o[0])+'"'+(sel.includes(o[0])?" checked":"")+"> "+esc(o[1])+"</label>").join("")+'<label class="op ori"><input type="checkbox" data-pgori'+(v.orientacao?" checked":"")+"> "+ORI_TXT+'</label></div><div class="row" style="margin-top:10px"><label class="mini">Outra '+nm+' (escreva o nome)<input type="text" id="pgLivre" maxlength="60" placeholder="Ex.: Tabela de preços"></label><div style="align-self:end"><button class="btn" type="button" data-pgadd>+ Adicionar</button></div></div>'+(sel.length?'<p class="l" style="margin-top:14px;font-weight:700">Ordem e conteúdo</p><div class="pg-list">'+sel.map((k,i)=>'<div class="pg"><label class="op" style="min-height:44px;padding:6px 10px"><input type="radio" name="pgPri" data-pgpri value="'+esc(k)+'"'+(v.principal===k?" checked":"")+' aria-label="'+esc(nm)+" principal: "+esc(pgNome(q,k))+'"> Principal</label><b>'+(i+1)+". "+esc(pgNome(q,k))+'</b><span class="ord"><button type="button" data-up="'+i+'" aria-label="Subir '+esc(pgNome(q,k))+'"'+(i?"":" disabled")+'>↑</button><button type="button" data-dn="'+i+'" aria-label="Descer '+esc(pgNome(q,k))+'"'+(i<sel.length-1?"":" disabled")+'>↓</button></span><input type="text" data-pgdet="'+esc(k)+'" value="'+esc((v.det||{})[k]||"")+'" maxlength="300" placeholder="O que deve ter nesta '+nm+'? (opcional)" aria-label="Conteúdo de '+esc(pgNome(q,k))+'"></div>').join("")+"</div>":"")+'<div class="err" id="q_'+esc(q.id)+'_e" hidden></div></fieldset>';
+}
+const DETALHE=new Set(["agendamento","chatbot","crm","instagram","avaliacoes","analytics","tagmanager","pixel","painel","login","pagamentos","idiomas","externos"]);
+function recursos(q,v){
+  const sel=v.sel||[],pr=v.prio||{},dt=v.det||{};
+  return'<fieldset class="q" data-campo="'+esc(q.id)+'"><legend>'+esc(q.rotulo)+'</legend><p class="aj">'+esc(q.ajuda||"Marque o que precisa.")+'</p><div class="ops">'+q.opcoes.map(o=>'<label class="op"><input type="checkbox" data-rc value="'+esc(o[0])+'"'+(sel.includes(o[0])?" checked":"")+"> "+esc(o[1])+"</label>").join("")+(q.orientacao?'<label class="op ori"><input type="checkbox" data-rcori'+(v.orientacao?" checked":"")+"> "+ORI_TXT+"</label>":"")+'</div>'+(sel.length?'<div class="sub">'+sel.map(k=>'<div class="item"><h4>'+esc(rot(q,k))+'</h4><div class="ops" role="radiogroup" aria-label="Prioridade de '+esc(rot(q,k))+'">'+[["essencial","Essencial"],["desejavel","Desejável"],["futuro","Futuro"]].map(p=>'<label class="op"><input type="radio" name="pr_'+esc(k)+'" data-pr="'+esc(k)+'" value="'+p[0]+'"'+(pr[k]===p[0]?" checked":"")+"> "+p[1]+"</label>").join("")+"</div>"+(q.detalhe&&DETALHE.has(k)?'<div class="row" style="margin-top:8px"><label class="mini">Qual ferramenta usa ou quer usar?<input type="text" data-dt="'+esc(k)+'" data-df="ferramenta" value="'+esc((dt[k]||{}).ferramenta||"")+'" maxlength="120" placeholder="Pode deixar em branco"></label><label class="mini">O que espera que aconteça?<input type="text" data-dt="'+esc(k)+'" data-df="resultado" value="'+esc((dt[k]||{}).resultado||"")+'" maxlength="200" placeholder="Ex.: o contato cair no meu WhatsApp"></label></div>':"")+"</div>").join("")+"</div>":"")+(q.escopo?'<div class="aviso info">'+esc(B.AVISO_ESCOPO)+"</div>":"")+"</fieldset>";
+}
+function materiais(q,v){
+  return'<fieldset class="q" data-campo="'+esc(q.id)+'"><legend>'+esc(q.rotulo)+'</legend><p class="aj">'+esc(q.ajuda)+'</p><p class="aj">Envio de arquivos direto por esta página ainda não está disponível: use um link compartilhado (Google Drive, Dropbox, WeTransfer) com acesso de visualização.</p><div class="sub">'+q.opcoes.map(o=>{const x=v[o[0]]||{};return'<div class="item"><h4>'+esc(o[1])+'</h4><div class="row"><label class="mini">Situação<select data-mt="'+esc(o[0])+'" data-mf="modo"><option value="">—</option>'+[["link","Tenho, vou informar o link"],["depois","Envio depois"],["producao","Preciso que a Wexford produza"],["na","Não se aplica"]].map(p=>'<option value="'+p[0]+'"'+(x.modo===p[0]?" selected":"")+">"+p[1]+"</option>").join("")+"</select></label>"+(x.modo==="link"?'<label class="mini">Link compartilhado<input type="url" data-mt="'+esc(o[0])+'" data-mf="link" value="'+esc(x.link||"")+'" placeholder="https://"></label>':"")+(x.modo==="depois"||x.modo==="producao"?'<label class="mini">Responsável (opcional)<input type="text" data-mt="'+esc(o[0])+'" data-mf="resp" value="'+esc(x.resp||"")+'" maxlength="80"></label><label class="mini">Prazo (opcional)<input type="date" data-mt="'+esc(o[0])+'" data-mf="prazo" value="'+esc(x.prazo||"")+'"></label>':"")+"</div></div>"}).join("")+"</div></fieldset>";
+}
+
+// ---------- Eventos dos campos ----------
+function setR(k,val,rerender){
+  const antes=visiveisIds(),old=R[k];
+  if(vazio(val))delete R[k];else R[k]=val;
+  const depois=visiveisIds(),perdidas=[...antes].filter(id=>!depois.has(id)&&!vazio(R[id]));
+  if(perdidas.length){
+    const qs=P.modelo.estrutura.secoes.flatMap(s=>s.perguntas).filter(q=>perdidas.includes(q.id));
+    confirmar("Algumas respostas deixarão de valer","Com esta mudança, estas perguntas não se aplicam mais e as respostas serão descartadas:<ul>"+qs.map(q=>"<li>"+esc(q.rotulo)+"</li>").join("")+"</ul>",()=>{perdidas.forEach(id=>delete R[id]);depoisMudar(true)},()=>{if(old===undefined)delete R[k];else R[k]=old;render()});
+    return;
+  }
+  depoisMudar(rerender||antes.size!==depois.size);
+}
+function depoisMudar(rerender){dirty=true;if(!PREVIA)lsSet(dKey(),{R,versao,ts:Date.now()});status("Alterações não salvas");if(rerender){const k=steps[cur]&&steps[cur].key;montarPassos();const i=steps.findIndex(s=>s.key===k);cur=i>=0?i:Math.min(cur,steps.length-1);const y=scrollY,a=document.activeElement&&document.activeElement.id;render();scrollTo(0,y);if(a&&document.getElementById(a))document.getElementById(a).focus({preventScroll:true})}agendar()}
+function ligar(){
+  const f=$("#f");if(!f)return;const q=id=>P.modelo.estrutura.secoes.flatMap(s=>s.perguntas).find(x=>x.id===id);
+  f.querySelectorAll("[data-k]").forEach(el=>{const ev=el.type==="radio"?"change":"input";el.addEventListener(ev,()=>{let val=el.value;if(el.type==="radio"&&!el.checked)return;setR(el.dataset.k,el.type==="radio"?val:val,el.type==="radio")});if(el.type==="url")el.addEventListener("blur",()=>{if(el.value&&!/^https?:\/\//i.test(el.value)){el.value="https://"+el.value.trim();setR(el.dataset.k,el.value)}})});
+  f.querySelectorAll("[data-m]").forEach(el=>el.addEventListener("change",()=>{const k=el.dataset.m;setR(k,[...f.querySelectorAll('[data-m="'+k+'"]:checked')].map(x=>x.value),true)}));
+  f.querySelectorAll("[data-o]").forEach(el=>el.addEventListener(el.type==="radio"?"change":"input",()=>{const k=el.dataset.o,c={...(R[k]||{})};c[el.dataset.f]=el.value.trim();setR(k,c)}));
+  f.querySelectorAll("[data-links]").forEach(box=>{const k=box.dataset.links,get=()=>JSON.parse(JSON.stringify(R[k]||[{}]));box.querySelectorAll("[data-l]").forEach(el=>{el.addEventListener("input",()=>{const a=get();while(a.length<=+el.dataset.l)a.push({});a[+el.dataset.l][el.dataset.lf]=el.value.trim();setR(k,a.filter(x=>x.url||x.obs))});if(el.type==="url")el.addEventListener("blur",()=>{if(el.value&&!/^https?:\/\//i.test(el.value)){el.value="https://"+el.value.trim();el.dispatchEvent(new Event("input"))}})});const ad=box.querySelector("[data-addl]");if(ad)ad.onclick=()=>{const a=get();if(!a.length||a[a.length-1].url){a.push({});R[k]=a;render()}else box.querySelector('[data-l="'+(a.length-1)+'"]').focus()}});
+  f.querySelectorAll("[data-c],[data-ct]").forEach(el=>el.addEventListener("input",()=>{const qq=el.closest("[data-campo]").dataset.campo,c=JSON.parse(JSON.stringify(R[qq]||{}));if(el.dataset.c==="obs"){c.obs=el.value;return setR(qq,c)}const k=el.dataset.c||el.dataset.ct,i=+el.dataset.i;c[k]=c[k]||[];c[k][i]=el.value;if(el.dataset.c){const t=f.querySelector('[data-ct="'+k+'"][data-i="'+i+'"]');if(t)t.value=el.value}else if(/^#[0-9a-f]{6}$/i.test(el.value)){const t=f.querySelector('[data-c="'+k+'"][data-i="'+i+'"]');if(t)t.value=el.value}setR(qq,c)}));
+  f.querySelectorAll("[data-cadd]").forEach(b=>b.onclick=()=>{const qq=b.closest("[data-campo]").dataset.campo,c=JSON.parse(JSON.stringify(R[qq]||{})),k=b.dataset.cadd;c[k]=[...(c[k]||[]),k==="fav"?"#1660e6":"#ff0000"];setR(qq,c,true)});
+  f.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{const qq=b.closest("[data-campo]").dataset.campo,c=JSON.parse(JSON.stringify(R[qq]||{})),k=b.dataset.cx;c[k].splice(+b.dataset.i,1);setR(qq,c,true)});
+  // galeria
+  f.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>{const i=+b.dataset.zoom,g=B.GALERIA[i];$("#dZoomF").style.backgroundPosition=b.style.backgroundPosition;$("#dZoomT").textContent=g[1];$("#dZoomP").textContent=g[2];const d=$("#dZoom");d._volta=b;d.showModal();$("#dZoomX").focus()});
+  const gq=f.querySelector(".gal")&&f.querySelector(".gal").closest("[data-campo]").dataset.campo;
+  const gv=()=>JSON.parse(JSON.stringify(R[gq]||{})),gset=v=>{v.ordem=[v.principal,v.secundaria].filter(Boolean);const id=document.activeElement&&document.activeElement.dataset.pick;setR(gq,v,true);if(id){const b=document.querySelector('[data-pick="'+id+'"]');if(b)b.focus({preventScroll:true})}};
+  f.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const v=gv(),id=b.dataset.pick;v.recomendacao=false;if(v.principal===id){v.principal=v.secundaria||null;v.secundaria=null}else if(v.secundaria===id)v.secundaria=null;else if(!v.principal)v.principal=id;else v.secundaria=id;if(!v.principal)delete v.principal;if(!v.secundaria)delete v.secundaria;gset(v)});
+  const rb=f.querySelector("[data-recom]");if(rb)rb.onclick=()=>{const v=gv();v.recomendacao=!v.recomendacao;if(v.recomendacao){delete v.principal;delete v.secundaria}gset(v)};
+  f.querySelectorAll("[data-at]").forEach(el=>el.onchange=()=>{const v=gv();v.atencao=[...f.querySelectorAll("[data-at]:checked")].map(x=>x.value);setR(gq,v)});
+  const gc=f.querySelector("[data-gc]");if(gc)gc.oninput=()=>{const v=gv();v.comentario=gc.value;setR(gq,v)};
+  // páginas
+  const pq=f.querySelector("[data-pg]")&&f.querySelector("[data-pg]").closest("[data-campo]").dataset.campo;
+  if(pq){const pv=()=>JSON.parse(JSON.stringify(R[pq]||{})),ps=(v)=>{v.sel=v.sel||[];setR(pq,v,true)};
+    f.querySelectorAll("[data-pg]").forEach(el=>el.onchange=()=>{const v=pv();v.sel=v.sel||[];if(el.checked)v.sel.push(el.value);else{v.sel=v.sel.filter(x=>x!==el.value);if(v.principal===el.value)delete v.principal}ps(v)});
+    f.querySelector("[data-pgori]").onchange=e=>{const v=pv();v.orientacao=e.target.checked;ps(v)};
+    f.querySelector("[data-pgadd]").onclick=()=>{const t=$("#pgLivre").value.trim();if(!t)return $("#pgLivre").focus();const v=pv();v.sel=v.sel||[];if(!v.sel.includes("livre:"+t))v.sel.push("livre:"+t);ps(v)};
+    f.querySelectorAll("[data-up],[data-dn]").forEach(b=>b.onclick=()=>{const v=pv(),i=+(b.dataset.up??b.dataset.dn),j=b.dataset.up!=null?i-1:i+1;[v.sel[i],v.sel[j]]=[v.sel[j],v.sel[i]];setR(pq,v,true);const nb=document.querySelector((b.dataset.up!=null?'[data-up="':'[data-dn="')+j+'"]');if(nb&&!nb.disabled)nb.focus({preventScroll:true})});
+    f.querySelectorAll("[data-pgpri]").forEach(el=>el.onchange=()=>{const v=pv();v.principal=el.value;setR(pq,v)});
+    f.querySelectorAll("[data-pgdet]").forEach(el=>el.oninput=()=>{const v=pv();v.det=v.det||{};v.det[el.dataset.pgdet]=el.value;setR(pq,v)});}
+  // recursos
+  const rq=f.querySelector("[data-rc]")&&f.querySelector("[data-rc]").closest("[data-campo]").dataset.campo;
+  if(rq){const rv=()=>JSON.parse(JSON.stringify(R[rq]||{}));
+    f.querySelectorAll("[data-rc]").forEach(el=>el.onchange=()=>{const v=rv();v.sel=[...f.querySelectorAll("[data-rc]:checked")].map(x=>x.value);Object.keys(v.prio||{}).forEach(k=>{if(!v.sel.includes(k))delete v.prio[k]});Object.keys(v.det||{}).forEach(k=>{if(!v.sel.includes(k))delete v.det[k]});setR(rq,v,true)});
+    const ro=f.querySelector("[data-rcori]");if(ro)ro.onchange=()=>{const v=rv();v.orientacao=ro.checked;setR(rq,v)};
+    f.querySelectorAll("[data-pr]").forEach(el=>el.onchange=()=>{const v=rv();v.prio=v.prio||{};v.prio[el.dataset.pr]=el.value;setR(rq,v)});
+    f.querySelectorAll("[data-dt]").forEach(el=>el.oninput=()=>{const v=rv();v.det=v.det||{};v.det[el.dataset.dt]={...(v.det[el.dataset.dt]||{}),[el.dataset.df]:el.value};setR(rq,v)});}
+  // materiais
+  f.querySelectorAll("[data-mt]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{const qq=el.closest("[data-campo]").dataset.campo,v=JSON.parse(JSON.stringify(R[qq]||{})),k=el.dataset.mt;v[k]={...(v[k]||{}),[el.dataset.mf]:el.value};if(el.dataset.mf==="modo"){if(el.value!=="link")delete v[k].link;if(!["depois","producao"].includes(el.value)){delete v[k].resp;delete v[k].prazo}}setR(qq,v,el.tagName==="SELECT")}));
+}
+$("#dZoom").addEventListener("close",()=>{const b=$("#dZoom")._volta;if(b)b.focus()});$("#dZoomX").onclick=()=>$("#dZoom").close();
+let confS=null,confN=null;
+function confirmar(t,html,sim,nao){$("#dConfT").textContent=t;$("#dConfB").innerHTML=html;confS=sim;confN=nao;$("#dConf").showModal();$("#dConfN").focus()}
+$("#dConfS").onclick=()=>{const f=confS;confS=confN=null;$("#dConf").close();f&&f()};$("#dConfN").onclick=()=>$("#dConf").close();
+$("#dConf").addEventListener("close",()=>{const f=confN;confS=confN=null;f&&f()});
+
+// ---------- Validação junto ao campo ----------
+const emailOk=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s),urlOk=s=>/^https?:\/\/[^\s.]+\.[^\s]{2,}/i.test(s);
+function validarPasso(i){
+  let primeiro=null;
+  steps[i].perguntas.forEach(q=>{
+    if(q.tipo==="link"&&typeof R[q.id]==="string"&&R[q.id]&&!/^https?:\/\//i.test(R[q.id])){R[q.id]="https://"+R[q.id].trim();const el=document.getElementById("q_"+q.id);if(el)el.value=R[q.id];dirty=true}
+    const fx=u=>u&&!/^https?:\/\//i.test(u)?"https://"+u.trim():u;
+    if(q.tipo==="materiais"&&R[q.id])Object.values(R[q.id]).forEach(x=>{if(x&&x.link){const n=fx(x.link);if(n!==x.link){x.link=n;dirty=true}}});
+    if(q.tipo==="links"&&Array.isArray(R[q.id]))R[q.id].forEach(x=>{const n=fx(x.url);if(n!==x.url){x.url=n;dirty=true}});
+    let m="";const v=R[q.id];
+    if(q.obrigatorio&&vazio(v))m=q.tipo==="contato"?"Informe um WhatsApp ou e-mail.":q.tipo==="opcoes"?"Escolha uma opção.":"Preencha este campo.";
+    if(!m&&q.tipo==="contato"&&v){if(q.obrigatorio&&!v.whats&&!v.email)m="Informe um WhatsApp ou e-mail.";else if(v.email&&!emailOk(v.email))m="Confira o e-mail.";else if(v.whats&&v.whats.replace(/\D/g,"").length<10)m="Confira o número com DDD.";}
+    if(!m&&q.tipo==="link"&&v&&!urlOk(v))m="Confira o endereço. Ex.: https://suaempresa.com.br";
+    if(!m&&q.tipo==="links"&&v&&v.some(x=>x.url&&!urlOk(x.url)))m="Confira os endereços dos sites.";
+    if(!m&&q.tipo==="materiais"&&v&&Object.values(v).some(x=>x.modo==="link"&&x.link&&!urlOk(x.link)))m="Confira os links dos materiais.";
+    const e=document.getElementById("q_"+q.id+"_e"),box=document.querySelector('[data-campo="'+q.id+'"]');
+    if(e){e.hidden=!m;e.textContent=m}
+    if(box)box.querySelectorAll("input:not([type=radio]):not([type=checkbox]),textarea").forEach(x=>{if(m&&(q.tipo!=="contato"||!x.value||x.type==="email"&&/e-mail/.test(m)||x.type==="tel"&&/número|WhatsApp/.test(m)))x.setAttribute("aria-invalid","true");else x.removeAttribute("aria-invalid")});
+    if(m&&!primeiro)primeiro=box;
+  });
+  if(primeiro){primeiro.scrollIntoView({block:"center"});const f=primeiro.querySelector("input,textarea,select");if(f)f.focus({preventScroll:true});return false}
+  return true;
+}
+
+// ---------- Salvar ----------
+function agendar(ms){clearTimeout(timer);timer=setTimeout(salvar,ms??1200)}
+const etapaAtual=()=>modo==="rev"?"revisao":steps[cur]?steps[cur].key:null;
+const progresso=()=>Math.round(100*Math.max(0,modo==="rev"?steps.length:cur)/(steps.length+1));
+async function salvar(){
+  clearTimeout(timer);if(saving){agendar(600);return}if(!dirty&&!falhou)return true;if(conflito)return false;
+  saving=true;status("Salvando…");
+  const enviados=JSON.stringify(R);
+  try{
+    const r=await rpc("crm_briefing_salvar",{p_sessao:sessao,p_respostas:JSON.parse(enviados),p_versao:versao,p_etapa:etapaAtual(),p_progresso:progresso()});
+    saving=false;
+    if(r.conflito){conflito={versao:r.versao};status("Há uma versão mais nova");render();return false}
+    if(r.erro){if(r.erro==="sessao_invalida"||r.erro==="bloqueado")return erro(r.erro==="bloqueado"?"ja_enviado":r.erro);throw new Error(r.erro)}
+    versao=r.versao;falhou=false;if(JSON.stringify(R)===enviados){dirty=false;lsSet(dKey(),null)}else lsSet(dKey(),{R,versao,ts:Date.now()});
+    try{bc&&bc.postMessage({t:"salvo",v:versao})}catch(e){}
+    status(dirty?"Alterações não salvas":"Salvo");if(dirty)agendar();return true;
+  }catch(e){saving=false;falhou=true;lsSet(dKey(),{R,versao,ts:Date.now()});status("Não foi possível salvar.","erro");return false}
+}
+window.addEventListener("online",()=>{if(dirty||falhou)salvar()});
+window.addEventListener("beforeunload",e=>{if(dirty){lsSet(dKey(),{R,versao,ts:Date.now()});e.preventDefault();e.returnValue=""}});
+
+// ---------- Navegação ----------
+$("#bVoltar").onclick=()=>{if(modo==="rev"){modo="passo";cur=steps.length-1}else if(cur>0)cur--;else modo="boas";salvar();render()};
+$("#bAvancar").onclick=()=>{if(modo==="rev")return enviar();if(!validarPasso(cur))return;if(cur<steps.length-1)cur++;else modo="rev";dirty=true;salvar();render()};
+$("#bSalvar").onclick=async()=>{dirty=true;const ok=await salvar();if(ok)status("Salvo. Você pode fechar e continuar depois pelo mesmo link.")};
+
+// ---------- Revisão e envio ----------
+function precisaAutorizacao(){const m=R.materiais||{};return Object.values(m).some(x=>x&&x.modo==="link")}
+function revisao(cf){
+  const secs=modeloVisivel(),pend=[];
+  steps.forEach((s,i)=>s.perguntas.forEach(q=>{if(q.obrigatorio&&vazio(R[q.id]))pend.push([q,i])}));
+  const priv=P.empresa.privacidade||("Usamos suas respostas apenas para planejar e produzir o seu projeto com a "+P.empresa.nome+". Elas ficam guardadas com acesso restrito à nossa equipe e não são vendidas nem compartilhadas com terceiros. Para corrigir ou pedir a exclusão dos seus dados, fale com a gente"+(P.empresa.email?" pelo e-mail "+P.empresa.email:"")+".");
+  app.innerHTML=cf+'<div class="card"><div class="eyebrow">Revisão final</div><h2 id="h">Confira suas respostas</h2><p class="mute">Toque em “Editar” para ajustar qualquer seção.</p>'+(pend.length?'<div class="aviso bad" role="alert"><b>Falta preencher:</b><ul style="margin:6px 0 0">'+pend.map(([q])=>'<li><button class="btn lnk" type="button" data-q="'+esc(q.id)+'">'+esc(q.rotulo)+"</button></li>").join("")+"</ul></div>":"")+'</div>'+secs.map(s=>{const it=s.perguntas.map(q=>[q,texto(q,R[q.id])]).filter(x=>x[1]);const i=steps.findIndex(x=>x.sec.id===s.id);return'<div class="card rev"><div class="hd"><h3>'+esc(s.titulo)+'</h3><button class="btn lnk" type="button" data-sec="'+i+'">Editar</button></div>'+(it.length?"<dl>"+it.map(([q,t])=>"<dt>"+esc(q.rotulo)+"</dt><dd>"+esc(t)+"</dd>").join("")+"</dl>":'<p class="mute">Nada preenchido nesta seção.</p>')+"</div>"}).join("")+'<div class="card"><h3 style="font-size:18px">Privacidade</h3><p class="mute" style="font-size:15px">'+esc(priv)+'</p><label class="op" style="margin:8px 0"><input type="checkbox" id="okRev"> Revisei minhas respostas</label>'+(precisaAutorizacao()?'<label class="op" style="margin:8px 0"><input type="checkbox" id="okMat"> Autorizo a Wexford a usar no meu site os materiais que compartilhei</label>':"")+'<div class="err" id="envErr" role="alert" hidden></div><p style="margin-top:14px"><button class="btn pri big" type="button" id="bEnviar"'+(pend.length?" disabled":"")+'>Enviar briefing para a Wexford</button></p></div>';
+  $("#bAvancar").textContent="Enviar";$("#bAvancar").disabled=!!pend.length;
+  app.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{modo="passo";cur=+b.dataset.sec;render()});
+  app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>irPara(b.dataset.q));
+  $("#bEnviar").onclick=enviar;bindConf();
+  const h=$("#h");h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);
+}
+let enviando=false;
+async function enviar(){
+  if(enviando)return;const e=$("#envErr");
+  if(!$("#okRev").checked){e.hidden=false;e.textContent="Marque “Revisei minhas respostas” para enviar.";$("#okRev").focus();return}
+  if($("#okMat")&&!$("#okMat").checked){e.hidden=false;e.textContent="Para enviar com materiais compartilhados, autorize o uso deles.";$("#okMat").focus();return}
+  e.hidden=true;enviando=true;["#bEnviar","#bAvancar"].forEach(s=>$(s).disabled=true);$("#bEnviar").textContent="Enviando…";status("Enviando…");
+  const ik="wxbf-i-"+P.briefing.id+"-"+P.briefing.escopo+"-"+P.briefing.expira;let idem=lsGet(ik);if(!idem){const a=new Uint8Array(16);crypto.getRandomValues(a);idem=[...a].map(x=>x.toString(16).padStart(2,"0")).join("");lsSet(ik,idem)}
+  // remove respostas de perguntas ocultas antes de enviar
+  const vis=visiveisIds();if(P.briefing.escopo!=="complemento")Object.keys(R).forEach(k=>{if(!vis.has(k))delete R[k]});
+  if(precisaAutorizacao())R.autorizacao_materiais=true;else delete R.autorizacao_materiais;
+  try{
+    const r=await rpc("crm_briefing_enviar",{p_sessao:sessao,p_respostas:R,p_versao:versao,p_idem:idem});
+    enviando=false;
+    if(r.ok&&r.previa){modo="fim";$("#nav").hidden=true;prog();app.innerHTML='<div class="card fim"><div class="ic" aria-hidden="true">✅</div><h1 tabindex="-1" id="h">Recebemos seu briefing!</h1><p>Vamos analisar suas respostas e entrar em contato sobre os próximos passos.</p><p class="mute">(Prévia: nada foi enviado.)</p></div>';enviando=false;return}
+    if(r.ok){lsSet(dKey(),null);lsSet(ik,null);ssSet("wxbf-s",null);dirty=false;modo="fim";$("#nav").hidden=true;prog();status("");app.innerHTML='<div class="card fim" role="status"><div class="ic" aria-hidden="true">✅</div><h1 tabindex="-1" id="h">Recebemos seu briefing!</h1><p>Vamos analisar suas respostas e entrar em contato sobre os próximos passos.</p></div>';$("#h").focus();return}
+    if(r.conflito){conflito={versao:r.versao};render();return}
+    if(r.erro==="faltam_campos"){const qs=P.modelo.estrutura.secoes.flatMap(s=>s.perguntas).filter(q=>r.campos.includes(q.id));e.hidden=false;e.textContent="Falta preencher: "+qs.map(q=>q.rotulo).join(", ");}
+    else if(r.erro==="ja_enviado"||r.erro==="sessao_invalida")return erro(r.erro);
+    else{e.hidden=false;e.textContent="Não foi possível enviar. Tente novamente."}
+  }catch(x){enviando=false;e.hidden=false;e.textContent="Sem conexão. Suas respostas estão guardadas neste aparelho. Tente enviar novamente.";status("Não foi possível salvar.","erro")}
+  $("#bEnviar").textContent="Enviar briefing para a Wexford";["#bEnviar","#bAvancar"].forEach(s=>$(s).disabled=false);
+}
+iniciar();
+})();
+</script>
+</body>
+</html>

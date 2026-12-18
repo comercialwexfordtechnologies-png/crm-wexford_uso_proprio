@@ -89,3 +89,25 @@ Dê dois cliques no `index.html`. Deve aparecer a tela de login. Entre com o e-m
 - Link de assinatura para o cliente assinar à distância (com IP, data e hora).
 - Cobrança automática por e-mail e WhatsApp no vencimento.
 - Integração com o Asaas (boletos e Pix com baixa automática).
+
+## Briefings de website
+
+**Para que serve:** transformar a conversa comercial num plano de site. O cliente responde por um link individual (`/briefing/{token}`), sem login.
+
+**Instalação (uma vez):** rode `supabase/005_briefings.sql` no SQL Editor do Supabase do CRM. Para desfazer: `supabase/005_briefings_reverter.sql` (apaga todos os briefings; não mexe em clientes, leads, contratos nem financeiro). Na primeira abertura do menu Briefings, o CRM grava os modelos comercial e técnico como versão 1 publicada.
+
+**Como usar:**
+1. Menu **Briefings → + Novo briefing**: escolha cliente ou lead, projeto, responsável, modelo (comercial, ou técnico para quem já fechou), prazo e os dados públicos que vêm preenchidos.
+2. **Prévia do formulário** mostra exatamente o que o cliente verá. Nada é salvo.
+3. **Gerar link**: o link completo aparece só nessa hora. Copie ou abra no WhatsApp ou e-mail com a mensagem pronta e editável. Copiar não conta como envio: use **Marcar como enviado**.
+4. O cliente salva sozinho e pode continuar em outro aparelho pelo mesmo link. Quando ele envia, chega uma notificação no menu.
+5. No briefing recebido você pode: **Solicitar complementação** (novo link só com as perguntas marcadas), **Aprovar para produção** (gera o checklist), **Cliente fechou: criar fase técnica** (copia as respostas compatíveis, nunca as notas), PDF, notas privadas e histórico.
+6. **Modelos**: crie uma nova versão, edite (ativar, obrigatória, ordem, texto, opções e condições) e publique. Uma versão publicada não muda mais.
+
+**Segurança:** o banco guarda só o hash do token. O token vira uma sessão de até 12 horas e sai da barra de endereço. Depois do envio, o link deixa de mostrar as respostas. Com 10 tentativas erradas em 15 minutos, o IP fica bloqueado. As notas privadas ficam numa tabela separada que as funções públicas não leem. A página usa noindex, no-store e no-referrer (veja `vercel.json`).
+
+**Retenção:** `select public.crm_briefing_limpeza();` apaga as tentativas de acesso com mais de 30 dias e as sessões vencidas. Para apagar um briefing e tudo que está ligado a ele: `delete from crm_briefings where id = '...'`.
+
+**Ainda não feito:** envio de arquivos direto pela página (por enquanto o cliente informa um link compartilhado) e a análise com IA (botão desativado; o resumo, as pendências e o prompt do site são montados sem IA).
+
+**Testes:** a pasta `testes/` tem 52 testes de SQL (`teste_sql.js`) e 95 de navegador (`e2e.py`), que rodam contra um Postgres local com RLS real.
